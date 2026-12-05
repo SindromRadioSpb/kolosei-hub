@@ -2,14 +2,14 @@
 title: Instructor for SOLIDWORKS
 tagline: Interactive CAD lessons inside SOLIDWORKS — highlight, check, explain
 tagline_ru: Интерактивные уроки CAD внутри SOLIDWORKS — подсветка, проверка, объяснение
-description: An add-in that teaches 3D modelling inside SOLIDWORKS itself. It highlights the next button, menu item or field, watches the model through the SOLIDWORKS API and counts a step only when the geometry is really right. Lessons are generated from finished parts; the first lesson is public as a browser version.
-description_ru: Надстройка, которая учит 3D-моделированию внутри самого SOLIDWORKS. Подсвечивает следующую кнопку, пункт меню или поле, следит за моделью через API SOLIDWORKS и засчитывает шаг, только когда геометрия действительно верна. Уроки генерируются из готовых деталей; первый урок открыт в браузерной версии.
+description: A prototype add-in that guides learners inside SOLIDWORKS and checks model changes through its API. Try the public browser lessons covering a bolt, a bracket, an M16 part and a plate with a cosmetic thread.
+description_ru: Прототип надстройки, которая ведёт ученика по шагам внутри SOLIDWORKS и проверяет изменения модели через API. В браузере доступны четыре урока по построению болта, кронштейна, детали M16 и пластины с условным изображением резьбы.
 status: active
 productType: product
 version: prototype
 publishDate: 2026-10-24
 updateDate: 2026-10-26
-detailUrl: /products/solidworks-instructor
+detailUrl: /products/solidworks-instructor/
 featured: true
 order: 5
 changelog:
