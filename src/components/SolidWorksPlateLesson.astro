@@ -38,12 +38,11 @@ const procedure = [
       <h1>{title}</h1>
       <p class="lead">{description}</p>
       <p>{ru
-        ? 'Выполняйте действия по подсветке и осматривайте модель после каждого этапа. Учебная схема показывает порядок действий, а результаты сняты в SOLIDWORKS.'
-        : 'Follow the highlighted actions and inspect each result. The interactive exercise uses Russian labels and SolidWorks captures of the completed stages.'}
+        ? 'Интерактивная версия снята с публикации на доработку. Ниже доступен порядок построения со снимками из SOLIDWORKS.'
+        : 'The interactive version has been withdrawn for revision. The build procedure and SOLIDWORKS screenshots are available below.'}
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href={path}>{ru ? 'Пройти урок в браузере' : 'Start the browser lesson'}</a>
-        <a class="btn btn-secondary" href="#lesson">{ru ? 'Порядок построения' : 'View the procedure'}</a>
+        <a class="btn btn-primary" href="#lesson">{ru ? 'Порядок построения' : 'View the procedure'}</a>
       </div>
     </div>
     <img src={path + lesson.final.shot} width={lesson.screen.w} height={lesson.screen.h} alt={title} />

@@ -2,8 +2,8 @@
 title: Instructor for SOLIDWORKS
 tagline: Interactive CAD lessons inside SOLIDWORKS — highlight, check, explain
 tagline_ru: Интерактивные уроки CAD внутри SOLIDWORKS — подсветка, проверка, объяснение
-description: A prototype add-in that guides learners inside SOLIDWORKS and checks model changes through its API. Try the public browser lessons covering a bolt, a bracket, an M16 part and a plate with a cosmetic thread.
-description_ru: Прототип надстройки, которая ведёт ученика по шагам внутри SOLIDWORKS и проверяет изменения модели через API. В браузере доступны четыре урока по построению болта, кронштейна, детали M16 и пластины с условным изображением резьбы.
+description: A prototype add-in that guides learners inside SOLIDWORKS and checks model changes through its API. Try the public browser exercises for a bolt, a bracket and an M16 part.
+description_ru: Прототип надстройки, которая ведёт ученика по шагам внутри SOLIDWORKS и проверяет изменения модели через API. В браузере доступны упражнения по построению болта, кронштейна и детали M16.
 status: active
 productType: product
 version: prototype
