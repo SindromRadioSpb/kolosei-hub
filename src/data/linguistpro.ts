@@ -1,12 +1,14 @@
 /** Reviewed public facts. All public projections import this file; update only after source checks. */
 export const facts = {
-  reviewed: '2026-09-29',
-  productSource: '390486d354372336d512537ed93d434906a5235c',
+  reviewed: '2026-12-05',
+  productSource: 'deab94681a9ea6cc63844ffae66ece37b8229822',
   name: 'LinguistPro',
   publisher: 'Kolosei',
   studio: 'https://linguistpro.kolosei.com/',
   room: 'https://linguistpro.kolosei.com/library.html',
   mediatheque: 'https://linguistpro.kolosei.com/mediatheque.html',
+  news: 'https://linguistpro.kolosei.com/news.html',
+  atlasRoom: 'https://linguistpro.kolosei.com/study-library.html',
   mediathequeSource: 'https://linguistpro.kolosei.com/api/mediatheque',
   repository: 'https://github.com/SindromRadioSpb/tts-prototype-android',
   catalogSource: 'https://linguistpro.kolosei.com/data/benyehuda/corpus-catalog-v7.json',
@@ -16,12 +18,12 @@ export const facts = {
   agentAccess: 'owner-pilot',
   publicMcpSignup: false,
   summary: {
-    en: 'LinguistPro is a Hebrew learning workspace by Kolosei. The Studio turns your own sources into bilingual study materials. The Reading Room offers literature, songs and technical problem books. The Mediatheque brings video and spoken Hebrew into the same learning path, with word explanations and contextual review.',
-    ru: 'LinguistPro — среда для изучения иврита от Kolosei. Студия превращает ваши источники в двуязычные учебные материалы. Читальный зал предлагает литературу, песни и технические задачники. Медиатека добавляет видео и живую речь к тому же учебному пути — с разбором слов и повторением в контексте.',
+    en: 'LinguistPro is a Hebrew learning workspace by Kolosei. The Studio turns your own sources into bilingual study materials. The Reading Room offers literature, songs, technical problem books and two engineering atlases. The Mediatheque brings video and spoken Hebrew into the same learning path, and News turns current Israeli reporting into bilingual reading. An AI editor agent replenishes News and the Mediatheque daily from vetted candidates and corrects published material, under owner review.',
+    ru: 'LinguistPro — среда для изучения иврита от Kolosei. Студия превращает ваши источники в двуязычные учебные материалы. Читальный зал предлагает литературу, песни, технические задачники и два инженерных атласа. Медиатека добавляет видео и живую речь, а Новости превращают актуальную израильскую прессу в двуязычное чтение. ИИ-агент-редактор ежедневно пополняет Новости и Медиатеку из отобранных кандидатов и исправляет опубликованные материалы под контролем владельца.',
   },
   boundaries: {
-    en: 'The core workspace stores learning data in the browser. Cloud processing requires the selected provider and credentials; optional account sync and connected agents have separate consent. Prepared catalog entries do not guarantee every enrichment or audio asset. MCP remains an authenticated owner pilot; public reference files do not grant tool access or redistribution rights.',
-    ru: 'Основная учебная база хранится в браузере. Для облачной обработки нужны выбранный провайдер и ключ; синхронизация и подключённые агенты требуют отдельного согласия. Подготовленная запись каталога не гарантирует наличие всех обогащений и аудио. MCP остаётся авторизованным владельческим пилотом; публичная справка не даёт доступа к инструментам или прав на распространение материалов.',
+    en: 'The core workspace stores learning data in the browser. Cloud processing requires the selected provider and credentials; optional account sync and connected agents have separate consent. Agent-made translations and lessons are machine-assisted and may contain errors; they are corrected in place when found. Prepared catalog entries do not guarantee every enrichment or audio asset. MCP remains an authenticated owner pilot; public reference files do not grant tool access or redistribution rights.',
+    ru: 'Основная учебная база хранится в браузере. Для облачной обработки нужны выбранный провайдер и ключ; синхронизация и подключённые агенты требуют отдельного согласия. Переводы и уроки, подготовленные агентом, создаются с помощью машин и могут содержать ошибки; найденные исправляются на месте. Подготовленная запись каталога не гарантирует наличие всех обогащений и аудио. MCP остаётся авторизованным владельческим пилотом; публичная справка не даёт доступа к инструментам или прав на распространение материалов.',
   },
 } as const;
 
@@ -41,6 +43,21 @@ export const corpora = [
     kind: { en: 'problems', ru: 'задач' },
     description: { en: 'Study technical vocabulary through bilingual conditions and separate exam-format solutions, with published Hebrew and Russian audio.', ru: 'Изучайте техническую лексику на двуязычных условиях и отдельных экзаменационных решениях, с опубликованной озвучкой на иврите и русском.' },
     guide: 'technical-hebrew', mark: 'σ = F/A' },
+  { slug: 'engineering-atlas-97001', count: 203, url: 'https://linguistpro.kolosei.com/study-library.html#room=atlas%3Aa97001rc32',
+    title: { en: 'Engineering atlas 97001', ru: 'Инженерный атлас 97001' },
+    kind: { en: 'pages', ru: 'страницы' },
+    description: { en: 'Mechanics fundamentals page by page: Hebrew with niqqud, two transliterations, Russian translation, formulas, translated tables and figure captions beside the original scans. Glossary, 425 search tasks, bilingual search and narrated pages; source errata explained separately.', ru: 'Основы механики постранично: иврит с огласовками, две транслитерации, русский перевод, формулы, переведённые таблицы и подписи рисунков рядом с исходными сканами. Словарь, 425 заданий на поиск, поиск на двух языках и озвучка; ошибки источника пояснены отдельно.' },
+    guide: 'technical-hebrew', mark: 'אטלס' },
+  { slug: 'engineering-atlas-97002', count: 564, url: 'https://linguistpro.kolosei.com/study-library.html#room=atlas%3Aa97002',
+    title: { en: 'Engineering atlas 97002', ru: 'Инженерный атлас 97002' },
+    kind: { en: 'pages', ru: 'страницы' },
+    description: { en: 'An engineering formula handbook in 42 sections — machine elements, drives and calculations — read in the same atlas reader with Russian translation and corrected errata.', ru: 'Инженерный справочник формул в 42 разделах — детали машин, передачи и расчёты — в том же атлас-ридере с русским переводом и исправленными опечатками источника.' },
+    guide: 'technical-hebrew', mark: 'נוסחאון' },
+  { slug: 'dot-0c0237ae62ac-v1', count: 9,
+    title: { en: 'YAEL preparation', ru: 'Подготовка к YAEL' },
+    kind: { en: 'units', ru: 'разделов' },
+    description: { en: 'Original study material for the YAEL Hebrew exam: connectives, rephrasing, reading and writing, with interactive lessons and a diagnostic. Not an official practice test.', ru: 'Авторские материалы к экзамену YAEL: связки, переформулирование, чтение и письмо, интерактивные уроки и диагностика. Не официальный пробник.' },
+    guide: 'hebrew-reading', mark: 'יע״ל' },
 ] as const;
 
 export const capabilities = [
@@ -50,6 +67,8 @@ export const capabilities = [
   { id: 'review', title: { en: 'Remember it in context', ru: 'Запоминайте в контексте' }, text: { en: 'Studio and Reading Room share personal word notes and FSRS-6 review. Saved words return with their source sentences. Anki export and review read-back are optional companion workflows.', ru: 'Студия и Зал используют общие заметки слов и повторение FSRS-6. Сохранённые слова возвращаются с исходными предложениями. Экспорт в Anki и чтение результатов повторения — дополнительные возможности.' } },
   { id: 'discovery', title: { en: 'Find your next text', ru: 'Находите следующий текст' }, text: { en: 'Search and filter collections, resume reading and sort supported materials by recorded vocabulary familiarity. That percentage reflects recorded word knowledge, not a test of comprehension.', ru: 'Ищите и фильтруйте коллекции, продолжайте чтение и сортируйте поддерживаемые материалы по знакомой лексике. Процент отражает записанное знание слов, а не результат проверки понимания.' } },
   { id: 'export', title: { en: 'Keep your study materials', ru: 'Сохраняйте учебные материалы' }, text: { en: 'Export portable learning packages or derived Markdown materials for Obsidian, with context, reference forms and available audio. LinguistPro remains the source for morphology decisions and review scheduling.', ru: 'Экспортируйте переносимые учебные пакеты или материалы Markdown для Obsidian: контекст, справочные формы и доступное аудио. Решения по морфологии и расписание повторений остаются в LinguistPro.' } },
+  { id: 'news', title: { en: 'Read today\'s Israeli news', ru: 'Читайте сегодняшние израильские новости' }, text: { en: 'News gathers articles from Israeli outlets such as ynet, Walla, Maariv, N12 and Channel 14 into a daily overview. Translated cards carry niqqud, Russian translation and word explanations; readers choose their outlets, tag, save and search 45 days of full text.', ru: 'Новости собирают статьи израильских изданий — ynet, Walla, Maariv, N12, Channel 14 и других — в ежедневный обзор. Переведённые карточки содержат огласовки, русский перевод и разбор слов; читатель выбирает свои издания, ставит метки, сохраняет и ищет по полным текстам за 45 дней.' } },
+  { id: 'agent', title: { en: 'An AI editor keeps the shelves fresh', ru: 'ИИ-редактор поддерживает материалы свежими' }, text: { en: 'An AI agent works as an editor: it harvests candidate articles and YouTube videos, picks a limited number a day, translates and prepares them as lessons, publishes News cards and the Mediatheque «Video of the day», and corrects published lessons, articles and atlases in place. Every action is logged; the owner sets interests, orders extra items and reviews corrections.', ru: 'ИИ-агент работает редактором: собирает кандидатов — статьи и видео YouTube, — отбирает ограниченное число в день, переводит и готовит уроки, публикует карточки Новостей и «Видео дня» в Медиатеке и исправляет опубликованные уроки, статьи и атласы на месте. Каждое действие фиксируется; владелец задаёт интересы, заказывает дополнительные материалы и проверяет исправления.' } },
 ] as const;
 
 export const faqs = [
@@ -60,7 +79,10 @@ export const faqs = [
   { q: { en: 'Can I connect ChatGPT, Gemini or Claude?', ru: 'Можно ли подключить ChatGPT, Gemini или Claude?' }, a: { en: 'Web-enabled assistants can read the public website and its reference files. Direct access to LinguistPro tools over OAuth/MCP is a separate authenticated owner pilot. Public self-service connection and compatibility with every assistant are not announced.', ru: 'Ассистенты с веб-доступом могут читать открытый сайт и справочные файлы. Прямой доступ к инструментам LinguistPro через OAuth/MCP — отдельный авторизованный владельческий пилот. Общедоступное подключение и совместимость со всеми ассистентами не объявлены.' } },
 ] as const;
 
-export const corpusUrl = (slug: string) => `${facts.room}?public_corpus=${slug}`;
+export function corpusUrl(slug: string): string {
+  const c = corpora.find(x => x.slug === slug) as { url?: string } | undefined;
+  return c?.url ?? `${facts.room}?public_corpus=${slug}`;
+}
 export function localPath(lang: string, path: string) {
   const [pathname, hash] = path.split('#');
   const normalized = pathname.replace(/\/$/, '') + '/';
