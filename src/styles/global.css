@@ -51,6 +51,8 @@ main { overflow-wrap: break-word; }
 .reading-sample .sample-caption { color: #53697c; font-size: .73rem; text-align: left; margin: 1rem 0 0; }
 .two-paths { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3rem; padding: 2.5rem 0; border-block: 1px solid var(--border); }
 .three-paths { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; }
+.four-paths { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem 3rem; }
+.book-lit .book-cover { background: #f3ebe0; color: #6b4a2b; border-color: #cdb393; }
 .two-paths h2 { margin: .5rem 0 1rem; font-size: 1.7rem; }
 .path-label { color: var(--accent); font-size: .86rem; }
 .two-paths p { max-width: 53ch; }

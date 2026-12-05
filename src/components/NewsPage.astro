@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { facts, capabilities, localPath } from '../data/linguistpro';
+const { lang = 'en' } = Astro.props as { lang: 'en' | 'ru' };
+const ru = lang === 'ru';
+const p = (path: string) => localPath(lang, path);
+const agent = capabilities.find(c => c.id === 'agent')!;
+---
+<BaseLayout title={ru ? 'Новости LinguistPro — израильская пресса как учебный материал' : 'LinguistPro News — Israeli press as Hebrew study material'} description={ru ? 'Ежедневный обзор статей ynet, Walla, Maariv, N12, Channel 14 и других изданий с огласовками, русским переводом и разбором слов. Материалы отбирает и готовит ИИ-агент-редактор.' : 'A daily overview of articles from ynet, Walla, Maariv, N12, Channel 14 and more, with niqqud, Russian translation and word explanations. Selected and prepared by an AI editor agent.'} wide product>
+  <nav class="breadcrumbs" aria-label={ru ? 'Путь к странице' : 'Breadcrumb'}><a href={p('/')}>Kolosei</a> / <a href={p('/products')}>{ru ? 'Продукты' : 'Products'}</a> / {ru ? 'Новости' : 'News'}</nav>
+  <div class="product-opening">
+    <p class="product-signature">LinguistPro <span>{ru ? 'Новости' : 'News'}</span></p>
+    <h1>{ru ? 'Учите иврит по сегодняшним новостям.' : 'Learn Hebrew from today’s news.'}</h1>
+    <p class="lead">{ru ? 'Статьи израильских изданий каждый день становятся двуязычными учебными карточками: текст на иврите с огласовками, русский перевод и разбор слов. Читайте то, что обсуждают сегодня, в собственном темпе.' : 'Articles from Israeli outlets become bilingual study cards every day: Hebrew with niqqud, Russian translation and word explanations. Read what people are talking about today, at your own pace.'}</p>
+    <div class="btn-row"><a class="btn btn-primary" href={facts.news}>{ru ? 'Открыть Новости' : 'Open News'}</a><a class="btn btn-secondary" href={p('/products/mediatheque')}>{ru ? 'Видео в Медиатеке' : 'Video in the Mediatheque'}</a></div>
+  </div>
+  <section class="method-section"><div class="section-intro"><h2>{ru ? 'Обзор дня и ваши издания' : 'The day overview and your outlets'}</h2><p>{ru ? 'ynet, Walla, Maariv, N12, Channel 14 и другие издания на одном экране.' : 'ynet, Walla, Maariv, N12, Channel 14 and more on one screen.'}</p></div>
+    <div class="feature-pairs">
+      <article><h3>{ru ? 'Обзор дня' : 'The day overview'}</h3><p>{ru ? 'Учебные материалы идут первыми. Фильтры по дате, изданию и теме, сортировка и поиск помогают быстро найти нужную статью.' : 'Study materials come first. Filters by date, outlet and topic, sorting and search help you find the right article quickly.'}</p></article>
+      <article><h3>{ru ? 'Мои издания' : 'My outlets'}</h3><p>{ru ? 'Каждый читатель настраивает ленту: выбирает издания и группы и переключается между «Все» и «Мои».' : 'Every reader tunes the feed: choose outlets and groups and switch between All and Mine.'}</p></article>
+      <article><h3>{ru ? 'Полные тексты за 45 дней' : '45 days of full text'}</h3><p>{ru ? 'Полный текст статьи хранится 45 дней, доступен для поиска и для чтения в оригинале. Метки, избранное и «прочитано» помогают вернуться к материалу.' : 'Full article text is kept for 45 days, searchable and readable in the original. Tags, favourites and read marks help you return to it.'}</p></article>
+      <article><h3>{ru ? 'Слова остаются в контексте' : 'Words stay in context'}</h3><p>{ru ? 'Сохраняйте слова вместе с предложением из статьи. Заметки и повторение FSRS общие со Студией, Читальным залом и Медиатекой.' : 'Save words with the sentence from the article. Notes and FSRS review are shared with the Studio, Reading Room and Mediatheque.'}</p></article>
+    </div>
+  </section>
+  <section class="method-section" id="agent"><div class="section-intro"><h2>{ru ? 'ИИ-редактор: материалы пополняются каждый день' : 'An AI editor: new material every day'}</h2><p>{agent.text[lang]}</p></div>
+    <div class="feature-pairs">
+      <article><h3>{ru ? '1. Кандидаты' : '1. Candidates'}</h3><p>{ru ? 'Ежедневный сборщик забирает статьи из лент изданий; для Медиатеки — новые видео каналов YouTube. Всё попадает в очередь кандидатов с превью на двух языках.' : 'A daily harvester collects articles from outlet feeds; for the Mediatheque, new videos from YouTube channels. Everything lands in a candidate queue with bilingual previews.'}</p></article>
+      <article><h3>{ru ? '2. Отбор и подготовка' : '2. Selection and preparation'}</h3><p>{ru ? 'Агент учитывает интересы, отбирает ограниченное число материалов в день, переводит, расставляет огласовки и проверяет результат. Для видео домашний сервер выполняет распознавание речи.' : 'The agent follows set interests, picks a bounded number of items a day, translates, adds niqqud and checks the result. For video, a home server runs speech recognition.'}</p></article>
+      <article><h3>{ru ? '3. Публикация' : '3. Publication'}</h3><p>{ru ? 'Готовые карточки появляются в Новостях и в «Видео дня» Медиатеки; владелец раскладывает видео по темам и подборкам.' : 'Finished cards appear in News and in the Mediatheque “Video of the day”; the owner sorts videos into topics and collections.'}</p></article>
+      <article><h3>{ru ? '4. Исправления' : '4. Corrections'}</h3><p>{ru ? 'Агент исправляет уже опубликованные статьи, уроки Медиатеки, инженерные атласы и произведения Бен-Иегуды на месте, с журналом изменений и независимой проверкой перевода.' : 'The agent corrects published articles, Mediatheque lessons, engineering atlases and Ben-Yehuda works in place, with an audit trail and independent translation review.'}</p></article>
+    </div>
+  </section>
+  <div class="product-body">
+    <h2>{ru ? 'Границы' : 'Boundaries'}</h2>
+    <p>{ru ? 'Переводы и разбор готовятся машинами и могут содержать ошибки; найденные ошибки исправляются. Новости — учебный материал, а не новостное агентство: оригинальная статья и издание всегда указаны в карточке.' : 'Translations and analysis are machine-prepared and may contain errors; errors found are corrected. News is study material, not a news agency: the original article and outlet are always credited on the card.'}</p>
+    <div class="inline-links"><a href={p('/products/reading-room')}>{ru ? 'Читальный зал' : 'Reading Room'}</a><a href={p('/products/mediatheque')}>{ru ? 'Медиатека' : 'Mediatheque'}</a><a href={p('/agents')}>{ru ? 'Справка для ИИ' : 'Reference for AI'}</a></div>
+  </div>
+  <p class="source-note">{ru ? 'Сведения проверены' : 'Information reviewed'} <time datetime={facts.reviewed}>{facts.reviewed}</time>.</p>
+</BaseLayout>

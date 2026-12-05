@@ -11,10 +11,10 @@ export const facts = {
   atlasRoom: 'https://linguistpro.kolosei.com/study-library.html',
   mediathequeSource: 'https://linguistpro.kolosei.com/api/mediatheque',
   repository: 'https://github.com/SindromRadioSpb/tts-prototype-android',
-  catalogSource: 'https://linguistpro.kolosei.com/data/benyehuda/corpus-catalog-v7.json',
+  catalogSource: 'https://linguistpro.kolosei.com/data/benyehuda/corpus-catalog-v13.json',
   publicationSource: 'https://linguistpro.kolosei.com/api/public-corpora',
-  catalogued: 26455,
-  prepared: 796,
+  catalogued: 26514,
+  prepared: 1779,
   agentAccess: 'owner-pilot',
   publicMcpSignup: false,
   summary: {
