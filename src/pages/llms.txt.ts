@@ -17,7 +17,8 @@ Reviewed: ${facts.reviewed}. Founder: Peter Kolosei. Contact: peter@kolosei.com.
 
 ## Public agent reference
 
-- [Reference and access boundaries](https://kolosei.com/agents/): public website retrieval versus authenticated owner-pilot MCP.
+- [Reference and access boundaries](https://kolosei.com/agents/): public reading, learner connections and restricted editor tools.
+- [LinguistPro for ChatGPT](${facts.chatgpt}) and [sample lesson](${facts.chatgptLesson}?lang=en).
 - [Complete reference in Markdown](https://kolosei.com/llms-full.txt): dated bilingual capabilities, collections, questions and sources.
 - [Structured product facts](https://kolosei.com/facts/linguistpro.json): versioned JSON snapshot generated from the same facts as the website.
 
@@ -30,6 +31,6 @@ Reviewed: ${facts.reviewed}. Founder: Peter Kolosei. Contact: peter@kolosei.com.
 - [Contact](https://kolosei.com/contact/): support and research contact.
 - [Research preregistration](https://osf.io/zdv9j): methodology only, not proof of learning outcomes.
 
-This index helps agents find public information. It is not an API or a grant of content rights. Direct OAuth/MCP access remains an authenticated owner pilot; general self-service access is not announced.
+This index helps agents find public information. It is not an API or a grant of content rights. The ChatGPT plugin requires learner authorization. Editor access is restricted.
 `, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

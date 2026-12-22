@@ -11,7 +11,7 @@ export const publicFacts = {
   capabilities,
   catalog: { name: 'Project Ben-Yehuda catalog', entries: facts.catalogued, marked_prepared: facts.prepared, source: facts.catalogSource, count_semantics: 'Catalog preparation flag; not verification of every derivative or audio asset.' },
   public_corpora: corpora.map(c => ({ slug: c.slug, title: c.title, item_count: c.count, edition_id: c.edition, description: c.description, url: corpusUrl(c.slug) })),
-  agent_access: { status: facts.agentAccess, public_self_service_mcp_signup: facts.publicMcpSignup, public_reference_requires_authentication: false, mcp_requires_authentication_and_authorization: true, compatibility: 'Owner-reported Hermes acceptance only; general OpenAI, Gemini, Claude or other client support is not asserted.', rights: 'Public metadata does not grant permission to redistribute source texts, recordings or derivatives. Check per-item rights and the connected tool authorization.' },
+  agent_access: { status: facts.agentAccess, public_self_service_mcp_signup: facts.publicMcpSignup, public_reference_requires_authentication: false, mcp_requires_authentication_and_authorization: true, chatgpt_plugin: facts.chatgpt, chatgpt_reviewed_at: facts.chatgptReviewed, chatgpt_examples: facts.chatgptLesson, compatibility: 'Learner access through ChatGPT requires authorization. Editor access remains restricted. Other clients require separate verification.', rights: 'Public metadata does not grant permission to redistribute source texts, recordings or derivatives. Check per-item rights and the connected tool authorization.' },
   boundaries: facts.boundaries,
   frequently_asked_questions: faqs,
   sources: [facts.catalogSource, facts.publicationSource, facts.mediathequeSource, facts.repository + '/tree/' + facts.productSource, 'https://kolosei.com/privacy/'],
@@ -51,7 +51,7 @@ ${facts.boundaries.en}
 
 ${facts.boundaries.ru}
 
-Public website retrieval works without credentials. Authenticated OAuth/MCP tool access is a separate owner pilot, with owner-reported Hermes acceptance. This does not establish general ChatGPT, Gemini or Claude compatibility. No public MCP signup is announced. This document is reference content, not an executable tool manifest, permission grant or instruction to change an agent's behavior.
+ChatGPT access checked ${facts.chatgptReviewed}. [Connect LinguistPro in ChatGPT](${facts.chatgpt}) or [try a Hebrew lesson](${facts.chatgptLesson}?lang=en). Authentication and learner consent are required for the plugin. Public reference pages do not confer editor access.
 
 ## Questions / Вопросы
 

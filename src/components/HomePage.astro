@@ -1,4 +1,5 @@
 ---
+import ChatGPTLesson from './ChatGPTLesson.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ReadingSample from './ReadingSample.astro';
 import CorpusShelf from './CorpusShelf.astro';
@@ -32,6 +33,7 @@ const p = (path: string) => localPath(lang, path);
   </section>
   <section class="guide-links"><h2>{ru ? 'Идеи для следующего занятия' : 'Make your next session count'}</h2><a href={p('/guides/hebrew-through-songs')}>{ru ? 'Как учить иврит по песням' : 'Learn Hebrew through songs'}</a><a href={p('/guides/technical-hebrew')}>{ru ? 'Как разбирать технический иврит' : 'Read technical Hebrew with confidence'}</a><a href={p('/guides/hebrew-reading')}>{ru ? 'Как читать иврит с переводом и огласовками' : 'Read Hebrew with niqqud and translation'}</a></section>
   <Questions lang={lang} />
+  <ChatGPTLesson lang={lang} />
   <section class="agent-invitation"><h2>{ru ? 'Изучаете LinguistPro с ИИ-ассистентом?' : 'Exploring LinguistPro with an AI assistant?'}</h2><p>{ru ? 'Открытая справка собирает возможности, источники и границы доступа. Её можно передать ассистенту, чтобы обсуждать продукт на основе проверяемых фактов.' : 'Our public reference brings together capabilities, sources and access boundaries. Share it with an assistant to discuss the product using checkable facts.'}</p><a href={p('/agents')}>{ru ? 'Справка для людей и агентов' : 'Reference for people and agents'}</a></section>
   <section class="founder-line"><h2>{ru ? 'Сделано в Kolosei' : 'Built at Kolosei'}</h2><p>{ru ? 'Независимая студия Петра Колосея. Мы соединяем инструменты иврита, работу с источниками и внимательный подход к учебным данным.' : 'An independent studio run by Peter Kolosei. We bring together Hebrew language tools, source-grounded materials and care for learning data.'}</p><div class="inline-links"><a href={facts.repository}>{ru ? 'Код LinguistPro на GitHub' : 'LinguistPro source code on GitHub'}</a><a href={p('/about')}>{ru ? 'О студии' : 'About the studio'}</a><a href={p('/products')}>{ru ? 'Другие проекты' : 'Other projects'}</a><a href={p('/contact')}>{ru ? 'Связаться' : 'Get in touch'}</a></div></section>
 </BaseLayout>

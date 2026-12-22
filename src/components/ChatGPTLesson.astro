@@ -1,0 +1,27 @@
+---
+import { facts } from '../data/linguistpro';
+const { lang } = Astro.props as {lang: 'ru' | 'en'};
+const ru = lang === 'ru';
+---
+<section class="chat-lesson" aria-labelledby="chat-heading">
+  <div>
+    <h2 id="chat-heading">{ru ? 'Иврит с ChatGPT' : 'Hebrew with ChatGPT'}</h2>
+    <p>{ru ? 'Разберите заказ в кафе по словам и попросите ChatGPT сыграть роль бариста. Пример можно открыть без регистрации.' : 'Explore a café order word by word, then ask ChatGPT to play the barista. Try the example without signing in.'}</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={facts.chatgptLesson + '?lang=' + lang}>{ru ? 'Попробовать урок' : 'Try a lesson'}</a>
+      <a class="btn btn-secondary" href={facts.chatgpt}>{ru ? 'Подключить в ChatGPT' : 'Connect in ChatGPT'}</a>
+    </div>
+  </div>
+  <div class="phrase">
+    <b dir="rtl" lang="he">אֶפְשָׁר קָפֶה <mark>בְּלִי</mark> סֻכָּר?</b>
+    <span>{ru ? 'Можно кофе без сахара?' : 'Could I have coffee without sugar?'}</span>
+  </div>
+</section>
+<style>
+  .chat-lesson {margin:3rem 0;display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center}
+  .chat-lesson h2 {margin:0}
+  .phrase {display:grid;text-align:center;gap:.8rem;background:#163d44;color:#fff;border-radius:14px;padding:2rem 1rem}
+  .phrase b {font:700 clamp(1.5rem,2.6vw,2.3rem)/1.65 Arial,sans-serif}
+  mark {background:#ffce47;color:#10203d;padding:.12em .18em;border-radius:5px}
+  @media(max-width:850px){.chat-lesson{grid-template-columns:1fr;gap:1.25rem}}
+</style>
