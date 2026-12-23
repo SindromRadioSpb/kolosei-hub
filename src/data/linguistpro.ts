@@ -17,6 +17,10 @@ export const facts = {
   prepared: 1779,
   agentAccess: 'chatgpt-learner',
   chatgptReviewed: '2026-12-23',
+  chatgptName: 'Learn Hebrew with Kolosei.com',
+  chatgptVersion: '1.4.0',
+  chatgptToolCount: 47,
+  studyPlan: 'https://linguistpro.kolosei.com/plan/',
   chatgpt: 'https://chatgpt.com/plugins/plugin_asdk_app_6b1c03877ff0819196088765f24a56bc',
   chatgptLesson: 'https://linguistpro.kolosei.com/chatgpt/',
   publicMcpSignup: false,
@@ -79,7 +83,7 @@ export const faqs = [
   { q: { en: 'Do I need an API key?', ru: 'Нужен ли мне API-ключ?' }, a: { en: 'You do not need your own provider key to browse published collections or read their prepared text and available cached audio. Creating new translations, OCR, transcription or fresh cloud audio can require your own key and provider charges. Availability is shown in the app.', ru: 'Для просмотра открытых коллекций, подготовленных текстов и доступного готового аудио собственный ключ провайдера не нужен. Новый перевод, OCR, распознавание речи или новая облачная озвучка могут требовать ваш ключ и оплату провайдеру. Доступность показана в приложении.' } },
   { q: { en: 'Can a beginner use it?', ru: 'Подойдёт ли начинающему?' }, a: { en: 'Niqqud, transliteration and Russian translation help with early reading. Start with short prepared material. Literary texts vary in period and difficulty; the whole catalog is not a beginner course. The Studio can create a separate A1–B2 retelling of a source.', ru: 'Огласовки, транслитерация и русский перевод помогают на первых шагах. Начните с короткого подготовленного материала. Литературные тексты различаются эпохой и сложностью; весь каталог не является курсом для начинающих. В Студии можно создать отдельный пересказ источника уровня A1–B2.' } },
   { q: { en: 'What works offline?', ru: 'Что работает без интернета?' }, a: { en: 'Previously loaded material, the installed offline dictionary and local study data support offline work. First downloads, uncached media, cloud generation, account sync and external assistants need a connection. Export backups before clearing browser data.', ru: 'Ранее загруженные материалы, установленный офлайн-словарь и локальная учебная база поддерживают работу без интернета. Первая загрузка, несохранённые медиа, облачная генерация, синхронизация и внешние ассистенты требуют сети. Перед очисткой данных браузера экспортируйте резервную копию.' } },
-  { q: { en: 'How do I connect LinguistPro to ChatGPT?', ru: 'Как подключить LinguistPro к ChatGPT?' }, a: { en: 'Open LinguistPro in the ChatGPT plugin directory, select Connect, sign in to LinguistPro and review the permissions. Try asking for a short Hebrew dialogue in a café. Other assistants have their own setup steps.', ru: 'Откройте LinguistPro в каталоге плагинов ChatGPT, нажмите «Подключить», войдите в LinguistPro и проверьте разрешения. Попросите разыграть короткий диалог в кафе на иврите. У других ассистентов свои настройки подключения.' } },
+  { q: { en: 'How do I connect LinguistPro to ChatGPT?', ru: 'Как подключить LinguistPro к ChatGPT?' }, a: { en: 'Open Learn Hebrew with Kolosei.com in the ChatGPT plugin directory, select Connect and sign in to LinguistPro. To continue in a new chat, share the active study plan with this connection. Review and confirm proposed changes on LinguistPro.', ru: 'Откройте Learn Hebrew with Kolosei.com в каталоге ChatGPT, нажмите «Подключить» и войдите в LinguistPro. Чтобы продолжить в новом чате, разрешите этому подключению доступ к активному плану. Предложения наставника проверьте и подтвердите на сайте.' } },
 ] as const;
 
 export function corpusUrl(slug: string): string {

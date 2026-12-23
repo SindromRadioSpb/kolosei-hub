@@ -18,7 +18,7 @@ Reviewed: ${facts.reviewed}. Founder: Peter Kolosei. Contact: peter@kolosei.com.
 ## Public agent reference
 
 - [Reference and access boundaries](https://kolosei.com/agents/): public reading, learner connections and restricted editor tools.
-- [LinguistPro for ChatGPT](${facts.chatgpt}) and [sample lesson](${facts.chatgptLesson}?lang=en).
+- [${facts.chatgptName}](${facts.chatgpt}) v${facts.chatgptVersion} for ChatGPT, [${facts.chatgptToolCount} learner tools](${facts.chatgptLesson}?lang=en#tools), [sample lesson](${facts.chatgptLesson}?lang=en) and [personal learning plan](${facts.studyPlan}?lang=en).
 - [Complete reference in Markdown](https://kolosei.com/llms-full.txt): dated bilingual capabilities, collections, questions and sources.
 - [Structured product facts](https://kolosei.com/facts/linguistpro.json): versioned JSON snapshot generated from the same facts as the website.
 

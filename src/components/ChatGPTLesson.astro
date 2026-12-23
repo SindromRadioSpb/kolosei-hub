@@ -6,7 +6,9 @@ const ru = lang === 'ru';
 <section class="chat-lesson" aria-labelledby="chat-heading">
   <div>
     <h2 id="chat-heading">{ru ? 'Иврит с ChatGPT' : 'Hebrew with ChatGPT'}</h2>
+    <p class="plugin"><a href={facts.chatgptLesson + '?lang=' + lang + '#tools'}><bdi lang="en">{facts.chatgptName}</bdi> · {facts.chatgptToolCount} {ru ? 'инструментов' : 'tools'}</a></p>
     <p>{ru ? 'Разберите заказ в кафе по словам и попросите ChatGPT сыграть роль бариста. Пример можно открыть без регистрации.' : 'Explore a café order word by word, then ask ChatGPT to play the barista. Try the example without signing in.'}</p>
+    <p>{ru ? 'Составьте' : 'Create'} <a href={facts.studyPlan + '?lang=' + lang}>{ru ? 'учебный план' : 'a study plan'}</a>{ru ? ' под свою цель. С вашего разрешения наставник поможет подобрать материал и продолжить занятие в новом чате.' : ' for your goal. With your permission, the tutor can suggest materials and pick up where you left off in a new chat.'}</p>
     <div class="btn-row">
       <a class="btn btn-primary" href={facts.chatgptLesson + '?lang=' + lang}>{ru ? 'Попробовать урок' : 'Try a lesson'}</a>
       <a class="btn btn-secondary" href={facts.chatgpt}>{ru ? 'Подключить в ChatGPT' : 'Connect in ChatGPT'}</a>
@@ -20,6 +22,8 @@ const ru = lang === 'ru';
 <style>
   .chat-lesson {margin:3rem 0;display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center}
   .chat-lesson h2 {margin:0}
+  .chat-lesson .plugin {font-size:1rem;font-weight:600;line-height:1.5;margin:.65rem 0 1rem}
+  .chat-lesson p a {text-decoration:underline;text-underline-offset:.2em}
   .phrase {display:grid;text-align:center;gap:.8rem;background:#163d44;color:#fff;border-radius:14px;padding:2rem 1rem}
   .phrase b {font:700 clamp(1.5rem,2.6vw,2.3rem)/1.65 Arial,sans-serif}
   mark {background:#ffce47;color:#10203d;padding:.12em .18em;border-radius:5px}
