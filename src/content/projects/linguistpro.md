@@ -8,7 +8,7 @@ status: active
 productType: product
 version: v3.11
 publishDate: 2024-09-01
-updateDate: 2026-12-05
+updateDate: 2026-12-25
 domain: linguistpro.kolosei.com
 repo: https://github.com/SindromRadioSpb/tts-prototype-android
 statusPage: https://stats.uptimerobot.com/hzdU5PQBqp
@@ -22,6 +22,8 @@ gcpServices:
 gcpPlanned:
   - Vertex AI
 changelog:
+  - date: "2026-12-25"
+    text: "Learning section: grammar from alef to bet with spoken examples, ready lessons, a session for today and the All Grammar program. The ChatGPT plugin 1.5.0 adds word review in chat and grammar cards."
   - date: "2026-12-03"
     text: "The AI editor agent now creates and corrects public corpora itself; first one published: YAEL exam preparation with interactive lessons and a diagnostic."
   - date: "2026-12-02"
@@ -58,7 +60,7 @@ A premium learning workstation for Hebrew, built around one idea: **start with t
 
 Unlike textbook apps that march everyone through one curriculum, LinguistPro works with real sources: paste text, fetch an article, open a document or photo, or bring audio, video and captions. It creates a line-by-line workspace with niqqud, translation, audio, morphology and source-aware review.
 
-**Status (December 2026):** the v3.11 series is in production on Hetzner + Coolify. The shipped product includes multimodal Studio import, the Reading Room (Ben-Yehuda literature, Study Songs, Physics and Materials Science problem books, engineering atlases 97001 and 97002, YAEL preparation), the Mediatheque (249 published items), News, honest morphology, FSRS-6 retention and optional consent-controlled account and agent surfaces.
+**Status (December 2026):** the v3.11 series is in production on Hetzner + Coolify. The shipped product includes multimodal Studio import, the Reading Room (Ben-Yehuda literature, Study Songs, Physics and Materials Science problem books, engineering atlases 97001 and 97002, YAEL preparation), the Mediatheque (466 published items), News, the Learning section (grammar, lessons and study plan), honest morphology, FSRS-6 retention and optional consent-controlled account and agent surfaces.
 
 **AI editor agent:** an autonomous agent harvests candidate news articles and YouTube videos, selects a bounded number per day, translates and prepares them as lessons, publishes them to News and the Mediatheque «Video of the day», and corrects published material in place. The owner sets interests, places orders and reviews corrections; every agent action is logged.
 

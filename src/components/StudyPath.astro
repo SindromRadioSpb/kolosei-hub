@@ -1,0 +1,32 @@
+---
+import { facts, ruCount } from '../data/linguistpro';
+const { lang } = Astro.props as { lang: 'ru' | 'en' };
+const ru = lang === 'ru';
+const plan = facts.studyPlan + '?lang=' + lang;
+const steps = [
+  { href: plan,
+    title: ru ? 'Сегодня' : 'Today',
+    text: ru ? 'Одно занятие под ваше время: шаг плана, начатый урок, слова к повторению или тема, в которой была ошибка.' : 'One session that fits your time: a step of your plan, a lesson you started, words to review or a topic you got wrong.' },
+  { href: facts.grammar + '?lang=' + lang,
+    title: ru ? 'Грамматика' : 'Grammar',
+    text: ru ? `${ruCount(facts.grammarTopics, 'тема', 'темы', 'тем')} от алефа до бет. В каждой правило, таблицы, примеры с озвучкой и задания. Большие главы (их ${facts.grammarChapters}) разбиты на короткие части. Регистрация не нужна.` : `${facts.grammarTopics} topics from alef to bet, each with the rule, tables, spoken examples and exercises. ${facts.grammarChapters} longer chapters are split into short parts. No account needed.` },
+  { href: plan + '&view=lessons',
+    title: ru ? 'Готовые уроки' : 'Ready lessons',
+    text: ru ? 'Правило работает в жизни: перенести встречу, записаться к врачу, объяснить опоздание. Можно пройти на сайте или с ассистентом в чате.' : 'Use a rule in a real situation: move a meeting, call a doctor, explain why you were late. Study on the site or with an assistant in chat.' },
+  { href: plan + '&view=course',
+    title: ru ? 'Программа «Вся грамматика»' : 'The All Grammar program',
+    text: ru ? 'Выберите этап, дни и длину занятия. Программа разложит темы и уроки по дням и добавит проверки.' : 'Choose a stage, days and session length. The program spreads topics and lessons over your days and adds checks.' },
+];
+---
+<section class="method-section study-path" aria-labelledby="study-heading">
+  <div class="section-intro">
+    <h2 id="study-heading">{ru ? 'Занимайтесь по порядку' : 'Follow a study path'}</h2>
+    <p>{ru ? 'В разделе «Обучение» есть грамматика, уроки и личный план. Ассистент для занятий не обязателен.' : 'The Learning section brings together grammar, lessons and your own plan. You do not need an AI assistant to use it. Explanations are in Russian.'}</p>
+  </div>
+  <div class="feature-pairs">
+    {steps.map(step => <article><h3><a href={step.href}>{step.title}</a></h3><p>{step.text}</p></article>)}
+  </div>
+</section>
+<style>
+  .study-path h3 a {text-decoration:underline;text-underline-offset:.2em}
+</style>

@@ -87,17 +87,19 @@ check(facts.agent_access.status === 'chatgpt-learner' && facts.agent_access.mcp_
 const plugin = 'https://chatgpt.com/plugins/plugin_asdk_app_6b1c03877ff0819196088765f24a56bc';
 check(facts.agent_access.chatgpt_plugin === plugin && markdown.includes(plugin), 'ChatGPT listing missing from references');
 const access = facts.agent_access;
-check(access.chatgpt_name === 'Learn Hebrew with Kolosei.com' && access.chatgpt_version === '1.4.0' && access.chatgpt_tool_count === 47, 'ChatGPT release or inventory mismatch');
+const live = JSON.parse(await readFile('src/data/linguistpro-live.json', 'utf8'));
+check(access.chatgpt_name === 'Learn Hebrew with Kolosei.com' && access.chatgpt_version === live.chatgptVersion && access.chatgpt_tool_count === live.chatgptToolCount, 'ChatGPT release or inventory mismatch');
 check(markdown.includes(access.chatgpt_name) && markdown.includes(access.chatgpt_tools) && markdown.includes(access.learning_plan), 'Missing tools or plan in the machine-readable reference');
 for (const [prefix, language] of [['', 'en'], ['ru/', 'ru']]) {
   for (const page of ['', 'products/linguistpro/']) {
     const html = await readFile(join(root, prefix, page, 'index.html'), 'utf8');
     check(html.includes(access.chatgpt_name) && html.includes('?lang=' + language + '#tools') && html.includes(access.learning_plan + '?lang=' + language), 'Missing learner links on ' + prefix + page);
+    check(html.includes(facts.learning.grammar + '?lang=' + language) && html.includes(String(live.grammarTopics)), 'Missing grammar on ' + prefix + page);
     check(html.includes(plugin) && html.includes('https://linguistpro.kolosei.com/chatgpt/?lang=' + language), 'Missing ChatGPT links on ' + prefix + page);
   }
 }
 for (const corpus of facts.public_corpora) {
-  check(markdown.includes(corpus.edition_id) && markdown.includes(`${corpus.item_count} items`), `Markdown corpus mismatch: ${corpus.slug}`);
+  check((!corpus.edition_id || markdown.includes(corpus.edition_id)) && markdown.includes(`${corpus.item_count} items`), `Markdown corpus mismatch: ${corpus.slug}`);
   check(htmlReference.includes(corpus.title.en) && htmlReference.includes(String(corpus.item_count)), `HTML corpus mismatch: ${corpus.slug}`);
 }
 check(markdown.includes(facts.reviewed_at) && htmlReference.includes(facts.reviewed_at), 'Reference review date mismatch');

@@ -1,14 +1,14 @@
 ---
-import { facts } from '../data/linguistpro';
+import { facts, ruCount } from '../data/linguistpro';
 const { lang } = Astro.props as {lang: 'ru' | 'en'};
 const ru = lang === 'ru';
 ---
 <section class="chat-lesson" aria-labelledby="chat-heading">
   <div>
     <h2 id="chat-heading">{ru ? 'Иврит с ChatGPT' : 'Hebrew with ChatGPT'}</h2>
-    <p class="plugin"><a href={facts.chatgptLesson + '?lang=' + lang + '#tools'}><bdi lang="en">{facts.chatgptName}</bdi> · {facts.chatgptToolCount} {ru ? 'инструментов' : 'tools'}</a></p>
+    <p class="plugin"><a href={facts.chatgptLesson + '?lang=' + lang + '#tools'}><bdi lang="en">{facts.chatgptName}</bdi> · {ru ? ruCount(facts.chatgptToolCount, 'инструмент', 'инструмента', 'инструментов') : facts.chatgptToolCount + ' tools'}</a></p>
     <p>{ru ? 'Разберите заказ в кафе по словам и попросите ChatGPT сыграть роль бариста. Пример можно открыть без регистрации.' : 'Explore a café order word by word, then ask ChatGPT to play the barista. Try the example without signing in.'}</p>
-    <p>{ru ? 'Составьте' : 'Create'} <a href={facts.studyPlan + '?lang=' + lang}>{ru ? 'учебный план' : 'a study plan'}</a>{ru ? ' под свою цель. С вашего разрешения наставник поможет подобрать материал и продолжить занятие в новом чате.' : ' for your goal. With your permission, the tutor can suggest materials and pick up where you left off in a new chat.'}</p>
+    <p>{ru ? 'Составьте' : 'Create'} <a href={facts.studyPlan + '?lang=' + lang}>{ru ? 'учебный план' : 'a study plan'}</a>{ru ? ' под свою цель и напишите в чат: «У меня 20 минут, продолжим». С вашего разрешения наставник увидит план и прошлые итоги, объяснит правило по карточке и повторит с вами слова.' : ' for your goal and write “I have 20 minutes, let’s continue” in any chat. With your permission, the tutor sees your plan and past results, explains a rule from a grammar card and reviews your words with you.'}</p>
     <div class="btn-row">
       <a class="btn btn-primary" href={facts.chatgptLesson + '?lang=' + lang}>{ru ? 'Попробовать урок' : 'Try a lesson'}</a>
       <a class="btn btn-secondary" href={facts.chatgpt}>{ru ? 'Подключить в ChatGPT' : 'Connect in ChatGPT'}</a>

@@ -100,7 +100,8 @@ try {
   await staticPage.goto(base + '/ru/');
   await staticPage.locator('.sample-help summary').click();
   assert.ok(await staticPage.locator('.sample-help div').isVisible());
-  assert.equal(await staticPage.locator('.corpus-book').count(), 3);
+  const { public_corpora } = await (await fetch(base + '/facts/linguistpro.json')).json();
+  assert.equal(await staticPage.locator('.corpus-book').count(), public_corpora.length + 1); // plus the Ben-Yehuda shelf
   await noJs.close();
   // Dark mode and zoom/reflow of affected surfaces.
   const dark = await browser.newContext({ colorScheme: 'dark', viewport: { width: 380, height: 844 } });

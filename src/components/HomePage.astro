@@ -1,5 +1,6 @@
 ---
 import ChatGPTLesson from './ChatGPTLesson.astro';
+import StudyPath from './StudyPath.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ReadingSample from './ReadingSample.astro';
 import CorpusShelf from './CorpusShelf.astro';
@@ -27,6 +28,7 @@ const p = (path: string) => localPath(lang, path);
     <article><p class="path-label">{ru ? 'Хочется понимать живую речь' : 'You want to follow real speech'}</p><h2>{ru ? 'Смотрите в Медиатеке' : 'Watch in the Mediatheque'}</h2><p>{ru ? 'Новости, интервью и сюжеты на важные для вас темы становятся материалом для изучения иврита. Смотрите видео, возвращайтесь к репликам и разбирайте незнакомые слова.' : 'News, interviews and stories about subjects that matter to you become Hebrew learning material. Watch, revisit a line and explore unfamiliar words.'}</p><a href={p('/products/mediatheque')}>{ru ? 'Как устроена Медиатека' : 'Explore the Mediatheque'}</a></article>
     <article><p class="path-label">{ru ? 'Хочется знать, что происходит сегодня' : 'You want to know what is happening today'}</p><h2>{ru ? 'Читайте Новости' : 'Read the News'}</h2><p>{ru ? 'Статьи израильских изданий каждый день превращаются в двуязычные карточки с огласовками, переводом и разбором слов. Выбирайте свои издания и ищите по текстам за 45 дней.' : 'Articles from Israeli outlets become bilingual cards every day, with niqqud, translation and word explanations. Choose your outlets and search 45 days of text.'}</p><a href={p('/products/news')}>{ru ? 'Как устроены Новости' : 'Explore News'}</a></article>
   </section>
+  <StudyPath lang={lang} />
   <CorpusShelf lang={lang} />
   <section class="method-section"><div class="section-intro"><h2>{ru ? 'Прочитанное остаётся с вами' : 'What you read stays with you'}</h2><p>{ru ? 'Один путь от живого предложения к пониманию и повторению.' : 'One connected path from a real sentence to understanding and review.'}</p></div>
     <div class="feature-pairs">{capabilities.slice(1, 5).map(c => <article><h3>{c.title[lang]}</h3><p>{c.text[lang]}</p></article>)}</div>

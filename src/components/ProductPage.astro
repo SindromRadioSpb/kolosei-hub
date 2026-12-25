@@ -1,5 +1,6 @@
 ---
 import ChatGPTLesson from './ChatGPTLesson.astro';
+import StudyPath from './StudyPath.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CorpusShelf from './CorpusShelf.astro';
 import Questions from './Questions.astro';
@@ -22,6 +23,7 @@ const description = studio ? capabilities[0].text[lang] : (ru ? 'Читайте 
     <div class="btn-row"><a class="btn btn-primary" href={studio ? facts.studio : facts.room}>{studio ? (ru ? 'Открыть Студию' : 'Open the Studio') : (ru ? 'Открыть Читальный зал' : 'Open the Reading Room')}</a><a class="btn btn-secondary" href={p(studio ? '/products/reading-room' : '/products/linguistpro')}>{studio ? (ru ? 'Выбрать готовый материал' : 'Choose prepared material') : (ru ? 'Создать свой материал' : 'Make your own material')}</a></div>
   </div>
   {studio ? <>
+    <StudyPath lang={lang} />
     <ChatGPTLesson lang={lang} />
     <LearningFlow />
     <div class="feature-pairs">{[capabilities[0], capabilities[1]].map(c => <article id={c.id}><h2>{c.title[lang]}</h2><p>{c.text[lang]}</p></article>)}</div>

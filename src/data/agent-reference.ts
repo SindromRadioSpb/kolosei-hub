@@ -10,7 +10,8 @@ export const publicFacts = {
   entry_points: { studio: facts.studio, reading_room: facts.room, mediatheque: facts.mediatheque, website_en: 'https://kolosei.com/', website_ru: 'https://kolosei.com/ru/' },
   capabilities,
   catalog: { name: 'Project Ben-Yehuda catalog', entries: facts.catalogued, marked_prepared: facts.prepared, source: facts.catalogSource, count_semantics: 'Catalog preparation flag; not verification of every derivative or audio asset.' },
-  public_corpora: corpora.map(c => ({ slug: c.slug, title: c.title, item_count: c.count, edition_id: c.edition, description: c.description, url: corpusUrl(c.slug) })),
+  public_corpora: corpora.map(c => ({ slug: c.slug, title: c.title, item_count: c.count, edition_id: 'edition' in c ? c.edition : null, description: c.description, url: corpusUrl(c.slug) })),
+  learning: { grammar: facts.grammar, topics: facts.grammarTopics, chapters: facts.grammarChapters, plan: facts.studyPlan, lessons: facts.studyPlan + '?view=lessons', program: facts.studyPlan + '?view=course', explanations_language: 'ru', review: 'Dictionary-checked forms and a second-model review; not reviewed by a teacher or native speaker.' },
   agent_access: { status: facts.agentAccess, public_self_service_mcp_signup: facts.publicMcpSignup, public_reference_requires_authentication: false, mcp_requires_authentication_and_authorization: true, chatgpt_plugin: facts.chatgpt, chatgpt_name: facts.chatgptName, chatgpt_version: facts.chatgptVersion, chatgpt_tool_count: facts.chatgptToolCount, chatgpt_tools: facts.chatgptLesson + '?lang=en#tools', learning_plan: facts.studyPlan, chatgpt_reviewed_at: facts.chatgptReviewed, chatgpt_examples: facts.chatgptLesson, compatibility: 'Learner access through ChatGPT requires authorization. Editor access remains restricted. Other clients require separate verification.', rights: 'Public metadata does not grant permission to redistribute source texts, recordings or derivatives. Check per-item rights and the connected tool authorization.' },
   boundaries: facts.boundaries,
   frequently_asked_questions: faqs,
@@ -32,6 +33,8 @@ Structured facts: https://kolosei.com/facts/linguistpro.json
 - Studio: ${facts.studio}
 - Reading Room: ${facts.room}
 - Mediatheque: ${facts.mediatheque}
+- Learning (today, lessons, plan): ${facts.studyPlan}
+- Grammar, ${facts.grammarTopics} topics, no account needed: ${facts.grammar}
 - English website: https://kolosei.com/
 - Russian website: https://kolosei.com/ru/
 
@@ -41,7 +44,7 @@ ${capabilities.map(c => `### ${c.title.en} / ${c.title.ru}\n\n${c.text.en}\n\n${
 
 ## Published collections
 
-${corpora.map(c => `- ${c.title.en} / ${c.title.ru}: ${c.count} items. ${c.description.en} Edition: ${c.edition}. Open: ${corpusUrl(c.slug)}`).join('\n')}
+${corpora.map(c => `- ${c.title.en} / ${c.title.ru}: ${c.count} items. ${c.description.en}${'edition' in c ? ` Edition: ${c.edition}.` : ''} Open: ${corpusUrl(c.slug)}`).join('\n')}
 - Ben-Yehuda catalog: ${facts.catalogued} entries; ${facts.prepared} marked prepared. Preparation is a catalog flag, not proof of every translation, enrichment or audio asset. Source: ${facts.catalogSource}
 - Live public publication metadata: ${facts.publicationSource}
 
@@ -51,7 +54,7 @@ ${facts.boundaries.en}
 
 ${facts.boundaries.ru}
 
-ChatGPT access checked ${facts.chatgptReviewed}. [${facts.chatgptName}](${facts.chatgpt}) v${facts.chatgptVersion} offers [${facts.chatgptToolCount} learner tools](${facts.chatgptLesson}?lang=en#tools). [Try a Hebrew lesson](${facts.chatgptLesson}?lang=en) or [create a learning plan](${facts.studyPlan}?lang=en). Each assistant needs separate permission to read the active plan and propose changes. Learners confirm changes on LinguistPro. Authentication and learner consent are required for the plugin. Public reference pages do not confer editor access.
+ChatGPT access checked ${facts.chatgptReviewed}. [${facts.chatgptName}](${facts.chatgpt}) v${facts.chatgptVersion} offers [${facts.chatgptToolCount} learner tools](${facts.chatgptLesson}?lang=en#tools). [Try a Hebrew lesson](${facts.chatgptLesson}?lang=en) or [create a learning plan](${facts.studyPlan}?lang=en). The connection screen lists what each assistant may read: the plan, word review, catalog, material search, known words and progress. Learners can untick any item, and access lasts until they revoke it. Learners confirm changes on LinguistPro. Authentication and learner consent are required for the plugin. Public reference pages do not confer editor access.
 
 ## Questions / Вопросы
 

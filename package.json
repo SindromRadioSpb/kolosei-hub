@@ -11,7 +11,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "verify": "node scripts/verify-site.mjs",
+    "sync": "node scripts/sync-linguistpro.mjs",
+    "verify": "node scripts/sync-linguistpro.mjs --check && node scripts/verify-site.mjs",
     "verify:browser": "node scripts/browser-smoke.mjs",
     "images:social": "node scripts/generate-social-images.mjs"
   },

@@ -11,6 +11,8 @@ Reviewed: ${facts.reviewed}. Founder: Peter Kolosei. Contact: peter@kolosei.com.
 - [LinguistPro Studio](https://kolosei.com/products/linguistpro/): import, bilingual study tables, morphology, review and export.
 - [Reading Room](https://kolosei.com/products/reading-room/): literature, Study Songs, Physics and Materials Science.
 - [Mediatheque](https://kolosei.com/products/mediatheque/): video, spoken Hebrew, topics and episode collections.
+- [Learning](${facts.studyPlan}): session for today, ready lessons and a study plan; explanations in Russian.
+- [Grammar](${facts.grammar}): ${facts.grammarTopics} topics from alef to bet with spoken examples and exercises, no account needed.
 - [News](https://kolosei.com/products/news/): daily Israeli press as bilingual study cards; AI editor agent.
 - [Practical guides](https://kolosei.com/guides/): reading Hebrew, learning with songs and technical Hebrew.
 - [Russian website](https://kolosei.com/ru/): equivalent Russian product information.
