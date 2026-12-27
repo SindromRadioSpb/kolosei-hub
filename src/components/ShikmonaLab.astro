@@ -3,13 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import {shikmona} from '../data/shikmona';
 const t = shikmona[Astro.props.lang as 'ru'|'en'];
 const play = '/play/shikmona-lab/';
+const start = play + '?lang=' + Astro.props.lang;
 const repo = 'https://github.com/SindromRadioSpb/shikmona-lab';
 ---
 <BaseLayout title={t.name} description={t.intro} wide={true} image={play+'media/reef.jpg'}>
   <header class="intro">
-    <p class="muted">{t.release} · 0.7.0</p>
+    <p class="muted">{t.release} · 0.8.0</p>
     <h1>{t.name}</h1><p class="lead">{t.intro}</p>
-    <div class="btn-row"><a class="btn btn-primary" href={play}>{t.open}</a><a class="btn btn-secondary" href={play+'?start=reef'}>{t.sea}</a></div>
+    <div class="btn-row"><a class="btn btn-primary" href={start}>{t.open}</a><a class="btn btn-secondary" lang="he" dir="rtl" href={play+'?lang=he'}>שיעורים בעברית</a><a class="btn btn-secondary" href={start+'&start=reef'}>{t.sea}</a></div>
     <p class="small muted">{t.language}</p>
   </header>
   <figure class="hero"><img src={play+'media/reef.jpg'} alt={t.hero} /><figcaption>{t.hero}</figcaption></figure>
@@ -17,15 +18,15 @@ const repo = 'https://github.com/SindromRadioSpb/shikmona-lab';
     <dl>{t.groups.map(([name,topics])=><div><dt>{name}</dt><dd>{topics}</dd></div>)}</dl>
   </section>
   <section class="feature"><div><h2>{t.bench}</h2><p>{t.position}</p><p>{t.dial}</p>
-    <p><a href={play+'?start=position'}>{t.links[0]}</a> · <a href={play+'?start=compare'}>{t.links[1]}</a></p></div>
+    <p><a href={start+'&start=position'}>{t.links[0]}</a> · <a href={start+'&start=compare'}>{t.links[1]}</a></p></div>
     <img loading="lazy" src={play+'media/bench.jpg'} alt={t.dialAlt} />
   </section>
   <section><h2>{t.coast}</h2><p>{t.walk}</p><p>{t.ref}</p>
     <figure><video controls playsinline preload="none" poster={play+'media/passage.jpg'} aria-label={t.movie} src={play+'media/tour.mp4'}></video><figcaption>{t.movie}</figcaption></figure>
   </section>
   <section><h2>{t.offline}</h2><p>{t.kit}</p>
-    <div class="btn-row"><a class="btn btn-secondary" href={repo+'/releases/download/v0.7.0/Metrology-Lab-0.7.0-Windows-x64.zip'}>{t.download}</a><a class="btn btn-secondary" href={play+'media/guide.pdf'}>{t.guide}</a></div>
-    <p><a href={repo}>{t.source}</a> · <a href={repo+'/releases/tag/v0.7.0'}>{t.files}</a></p>
+    <div class="btn-row"><a class="btn btn-secondary" href={repo+'/releases/download/v0.8.0/Metrology-Lab-0.8.0-Windows-x64.zip'}>{t.download}</a><a class="btn btn-secondary" href={play+'media/guide.pdf'}>{t.guide}</a></div>
+    <p><a href={repo}>{t.source}</a> · <a href={repo+'/releases/tag/v0.8.0'}>{t.files}</a></p>
   </section>
 </BaseLayout>
 <style>

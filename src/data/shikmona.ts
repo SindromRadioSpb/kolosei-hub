@@ -1,8 +1,8 @@
 export const shikmona = {
  ru: {
-  name: 'Шикмона · Инженерная лаборатория', release: 'Первый публичный выпуск',
+  name: 'Шикмона · Инженерная лаборатория', release: 'Уроки на трёх языках',
   intro: 'Установите деталь на базы, подведите щуп и снимите показание. В лаборатории собраны 18 практикумов по допускам формы и расположения. Между опытами можно выйти на берег Средиземного моря.',
-  open: 'Открыть каталог уроков', sea: 'Выйти на риф в 3D', language: 'Уроки на русском языке. Для интерактивной 3D-сцены нужен браузер с WebGL 2.',
+  open: 'Открыть каталог уроков', sea: 'Выйти на риф в 3D', language: 'Все 18 уроков доступны на русском, английском и иврите. Язык выбирается в верхней панели и в автономном комплекте для Windows. Для интерактивной 3D-сцены нужен браузер с WebGL 2.',
   hero: 'Вид из трёхмерной сцены с приливного рифа у Тель-Шикмоны, Хайфа.',
   course: 'Что входит в 18 практикумов',
   study: 'В каталоге у каждой темы есть задание и свободное исследование модели. Начните с опор 3–2–1, чтобы увидеть, как установка детали влияет на измерение. Журнал сохраняет результаты. Отчёт можно распечатать или скачать в JSON.',
@@ -25,9 +25,9 @@ export const shikmona = {
   download: 'Скачать для Windows x64', guide: 'Памятка преподавателю · PDF', source: 'Исходники на GitHub', files: 'Файлы выпуска и контрольные суммы'
  },
  en: {
-  name: 'Shikmona · Engineering Metrology Lab', release: 'First public release',
+  name: 'Shikmona · Engineering Metrology Lab', release: 'Lessons in three languages',
   intro: 'Set a part on its datums, bring the probe into contact and take a reading. This browser lab brings together 18 lessons on geometric tolerancing. Between measurements, step out of the workshop onto the Mediterranean shore.',
-  open: 'Open the lesson catalogue', sea: 'Explore the reef in 3D', language: 'Lessons and controls are in Russian. The interactive 3D scene requires a browser with WebGL 2.',
+  open: 'Open the lesson catalogue', sea: 'Explore the reef in 3D', language: 'All 18 lessons are available in English, Hebrew and Russian. Select a language in the top bar, including when working offline on Windows. The interactive 3D scene requires a browser with WebGL 2.',
   hero: 'The tidal reef near Tel Shikmona, Haifa, as seen from the interactive scene.',
   course: 'The 18 lessons',
   study: 'Each catalogue entry offers a guided task and free exploration. Start with the 3–2–1 fixture to see how a setup constrains the part before taking a measurement. The journal records completed tasks and supports print and JSON export.',
@@ -46,7 +46,7 @@ export const shikmona = {
   ref: 'Photo comparison places a reference photograph beside the corresponding model view. It includes 23 selected images and additional references for the reef and roof. Switch between daylight and rain to inspect the water and concrete. Hidden dimensions are estimates based on photographs.',
   movie: '36 seconds recorded in the application, with surf and rain.',
   offline: 'Teaching and offline use',
-  kit: 'The Windows x64 kit includes all lessons, models, the runtime, a Russian teacher guide, photo comparisons and demonstrations. Extract the entire archive and launch «Запустить лабораторию.cmd». The setups and numerical examples are for teaching.',
-  download:'Download for Windows x64', guide:'Teacher guide · PDF', source:'Source on GitHub', files:'Release files and checksums'
+  kit: 'The Windows x64 kit includes all lessons, models, the runtime, a Russian teacher guide, photo comparisons and demonstrations. Extract the entire archive and launch Start.cmd. The setups and numerical examples are for teaching.',
+  download:'Download for Windows x64', guide:'Teacher guide · Russian PDF', source:'Source on GitHub', files:'Release files and checksums'
  }
 };
