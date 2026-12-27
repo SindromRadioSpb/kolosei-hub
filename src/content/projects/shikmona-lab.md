@@ -2,10 +2,10 @@
 title: Shikmona Lab
 tagline: Engineering metrology at a coastal workshop
 tagline_ru: Измерения на виртуальном стенде и мастерская у моря
-description: Work through 18 geometric tolerancing lessons in English, Hebrew or Russian, inspect instruments and explore the reconstructed Shikmona shore. A complete Windows kit is available for offline classes.
-description_ru: 18 практикумов по допускам формы и расположения на русском, английском и иврите, осмотр приборов и прогулка по берегу Шикмоны. Для занятий без интернета доступен комплект Windows.
+description: "29 engineering metrology units, from basic measurements to independent geometric tolerancing practice and a capstone. English, Hebrew and Russian; teacher guides, progress recovery and offline Windows kit."
+description_ru: "29 учебных единиц инженерной метрологии: основы измерений, геометрические допуски, самостоятельные задания и итоговая работа. Русский, английский и иврит; материалы преподавателя, сохранение прогресса и автономный комплект Windows."
 status: active
-version: "0.8.1"
+version: "0.9.0"
 publishDate: 2026-12-27
 detailUrl: /products/shikmona-lab/
 repo: https://github.com/SindromRadioSpb/shikmona-lab
