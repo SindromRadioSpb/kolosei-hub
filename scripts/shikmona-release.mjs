@@ -1,14 +1,14 @@
 import { createHash } from 'node:crypto';
 import { createReadStream, createWriteStream } from 'node:fs';
-import { mkdir, mkdtemp, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pipeline } from 'node:stream/promises';
 import { execFileSync } from 'node:child_process';
 
-const source = 'https://github.com/SindromRadioSpb/shikmona-lab/releases/download/v0.8.1/shikmona-web-0.8.1.tar.gz';
-const expected = 'a0c2687bc044bb713c0eecf5faef1d965105bcdf08796e031fd94dd3aea3c6bb';
+const source = 'https://github.com/SindromRadioSpb/shikmona-lab/releases/download/v0.9.0/shikmona-web-0.9.0.tar.gz';
+const expected = '88cef212b30100ccd94551a7996c4d1bc5e2fd050eebd79654727fece273ca93';
 
 // Include only the project release whose bytes were reviewed for this website version.
 export default function shikmonaRelease() {
@@ -25,6 +25,17 @@ export default function shikmonaRelease() {
       const dest = join(fileURLToPath(dir), 'play', 'shikmona-lab');
       await mkdir(dest, { recursive: true });
       execFileSync('tar', ['-xzf', archive, '-C', dest]);
+      // Print-ready teacher documents are not portfolio search landing pages.
+      // Preserve the checksummed archive; add this site's SEO metadata only
+      // to the six extracted print documents, not to the laboratory runtime.
+      for (const kind of ['guide', 'worksheet']) for (const lang of ['ru', 'en', 'he']) {
+        const file = join(dest, 'teacher', `${kind}.${lang}.html`);
+        const html = await readFile(file, 'utf8');
+        if (!/<meta\s+name="robots"/i.test(html)) {
+          if (!/<head>/i.test(html)) throw new Error('Missing teacher document head: ' + file);
+          await writeFile(file, html.replace(/<head>/i, '<head><meta name="robots" content="noindex,follow">'));
+        }
+      }
     } finally {
       await rm(temp, { recursive: true, force: true });
     }

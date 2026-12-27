@@ -1,16 +1,18 @@
 export const shikmona = {
  ru: {
   name: 'Шикмона · Инженерная лаборатория', release: 'Уроки на трёх языках',
-  intro: 'Установите деталь на базы, подведите щуп и снимите показание. В лаборатории собраны 18 практикумов по допускам формы и расположения. Между опытами можно выйти на берег Средиземного моря.',
-  open: 'Открыть каталог уроков', sea: 'Выйти на риф в 3D', language: 'Все 18 уроков доступны на русском, английском и иврите. Язык выбирается в верхней панели и в автономном комплекте для Windows. Для интерактивной 3D-сцены нужен браузер с WebGL 2.',
+  intro: 'Установите деталь на базы, подведите щуп и снимите показание. Курс из 29 учебных единиц ведёт от основ измерения к допускам формы и расположения, самостоятельной проверке и итоговой инженерной работе.',
+  open: 'Открыть каталог уроков', sea: 'Выйти на риф в 3D', language: 'Все 29 учебных единиц доступны на русском, английском и иврите. Язык выбирается в верхней панели и в автономном комплекте для Windows. Для интерактивной 3D-сцены нужен браузер с WebGL 2.',
   hero: 'Вид из трёхмерной сцены с приливного рифа у Тель-Шикмоны, Хайфа.',
-  course: 'Что входит в 18 практикумов',
-  study: 'В каталоге у каждой темы есть задание и свободное исследование модели. Начните с опор 3–2–1, чтобы увидеть, как установка детали влияет на измерение. Журнал сохраняет результаты. Отчёт можно распечатать или скачать в JSON.',
+  course: 'Что входит в 29 учебных единиц',
+  study: 'Начните с четырёх основ измерений. Пройдите 18 управляемых практикумов, самостоятельные проверки, шесть накопительных задач и комплексную итоговую работу. Журнал раздельно хранит прохождение и освоение, восстанавливает прогресс после закрытия браузера и позволяет перенести его файлом состояния. Переключатель «Мир» отключает мастерскую и звуки окружения без изменения измерений.',
   groups: [
-   ['Основы измерений','Как читать допуск · Базы и установка'],
+   ['Основы измерений','Единицы и пределы · Прибор и отсчёт · Повторные измерения · Неопределённость и решение'],
+   ['Введение в геометрические допуски','Как читать допуск · Базы и установка'],
    ['Форма и профиль','Прямолинейность · Плоскостность · Круглость · Цилиндричность · Профиль линии · Профиль поверхности'],
    ['Ориентация и расположение','Параллельность · Перпендикулярность · Наклон · Концентричность · Симметричность · Позиционный допуск'],
-   ['Биение и материал','Радиальное биение · Полное радиальное биение · Максимум материала вала · Минимум материала']
+   ['Биение и материал','Радиальное биение · Полное радиальное биение · Максимум материала вала · Минимум материала'],
+   ['Проверка освоения','18 самостоятельных проверок · 6 накопительных задач · итоговый практикум']
   ],
   bench: 'Два опыта за верстаком',
   position: 'В курсе по позиционному допуску десять разделов. Установите систему баз, исследуйте положение отверстия и пройдите зачёт. На КИМ и высотомере можно приблизить место контакта щупа.',
@@ -21,21 +23,23 @@ export const shikmona = {
   ref: 'Кнопка «Сравнить с фотографией» ставит натурный снимок рядом с контрольным видом модели. В обходе доступны 23 избранные фотографии и дополнительные виды рифа и кровли. Переключайте день и дождь, чтобы рассмотреть воду и бетон при разном свете. Размеры скрытых частей здания оценены по снимкам.',
   movie: '36 секунд записи из приложения со звуком моря и дождя.',
   offline: 'Для класса и работы без интернета',
-  kit: 'Комплект Windows x64 содержит все уроки, модели, среду запуска, памятку преподавателю, фотосверку и демонстрации. Распакуйте архив целиком и откройте «Запустить лабораторию.cmd». Числовые примеры и установки предназначены для обучения.',
-  download: 'Скачать для Windows x64', guide: 'Памятка преподавателю · PDF', source: 'Исходники на GitHub', files: 'Файлы выпуска и контрольные суммы'
+  kit: 'Комплект Windows x64 содержит все уроки, модели, среду запуска, руководства преподавателя и рабочие листы на трёх языках, фотосверку и демонстрации. Распакуйте архив целиком и откройте «Запустить лабораторию.cmd». Числовые примеры и установки предназначены для обучения.',
+  download: 'Скачать для Windows x64', guide: 'Руководство преподавателя · PDF', source: 'Исходники на GitHub', files: 'Файлы выпуска и контрольные суммы'
  },
  en: {
   name: 'Shikmona · Engineering Metrology Lab', release: 'Lessons in three languages',
-  intro: 'Set a part on its datums, bring the probe into contact and take a reading. This browser lab brings together 18 lessons on geometric tolerancing. Between measurements, step out of the workshop onto the Mediterranean shore.',
-  open: 'Open the lesson catalogue', sea: 'Explore the reef in 3D', language: 'All 18 lessons are available in English, Hebrew and Russian. Select a language in the top bar, including when working offline on Windows. The interactive 3D scene requires a browser with WebGL 2.',
+  intro: 'Set a part on its datums, bring the probe into contact and take a reading. This 29-unit course leads from measurement fundamentals to geometric tolerancing, independent practice and a capstone engineering task.',
+  open: 'Open the lesson catalogue', sea: 'Explore the reef in 3D', language: 'All 29 learning units are available in English, Hebrew and Russian. Select a language in the top bar, including when working offline on Windows. The interactive 3D scene requires a browser with WebGL 2.',
   hero: 'The tidal reef near Tel Shikmona, Haifa, as seen from the interactive scene.',
-  course: 'The 18 lessons',
-  study: 'Each catalogue entry offers a guided task and free exploration. Start with the 3–2–1 fixture to see how a setup constrains the part before taking a measurement. The journal records completed tasks and supports print and JSON export.',
+  course: 'The 29 learning units',
+  study: 'Start with four measurement fundamentals. Complete 18 guided labs, independent checks, six cumulative checkpoints and the capstone. The journal distinguishes practice from mastery, restores progress after closing the browser and supports state-file transfer. The World switch turns off the decorative workshop and ambient sound without changing measurements.',
   groups: [
-   ['Measurement fundamentals','Reading a tolerance · Datums and setup'],
+   ['Measurement fundamentals','Units and limits · Instrument and reading · Repeated measurements · Uncertainty and decision'],
+   ['Introduction to geometric tolerancing','Reading a tolerance · Datums and setup'],
    ['Form and profile','Straightness · Flatness · Circularity · Cylindricity · Profile of a line · Profile of a surface'],
    ['Orientation and location','Parallelism · Perpendicularity · Angularity · Concentricity · Symmetry · Position'],
-   ['Runout and material conditions','Circular runout · Total radial runout · Shaft at maximum material condition · Least material condition']
+   ['Runout and material conditions','Circular runout · Total radial runout · Shaft at maximum material condition · Least material condition'],
+   ['Assessment','18 independent checks · 6 cumulative checkpoints · capstone']
   ],
   bench: 'Two experiments at the bench',
   position: 'The position course has ten sections. Establish datums, investigate the location of a hole and check your results in the assessment. The CMM and height gauge views let you zoom in on probe contact.',
@@ -46,7 +50,7 @@ export const shikmona = {
   ref: 'Photo comparison places a reference photograph beside the corresponding model view. It includes 23 selected images and additional references for the reef and roof. Switch between daylight and rain to inspect the water and concrete. Hidden dimensions are estimates based on photographs.',
   movie: '36 seconds recorded in the application, with surf and rain.',
   offline: 'Teaching and offline use',
-  kit: 'The Windows x64 kit includes all lessons, models, the runtime, a Russian teacher guide, photo comparisons and demonstrations. Extract the entire archive and launch Start.cmd. The setups and numerical examples are for teaching.',
-  download:'Download for Windows x64', guide:'Teacher guide · Russian PDF', source:'Source on GitHub', files:'Release files and checksums'
+  kit: 'The Windows x64 kit includes all lessons, models, the runtime, teacher guides and learner worksheets in all three languages, photo comparisons and demonstrations. Extract the entire archive and launch Start.cmd. The setups and numerical examples are for teaching.',
+  download:'Download for Windows x64', guide:'Teacher guide · PDF', source:'Source on GitHub', files:'Release files and checksums'
  }
 };
