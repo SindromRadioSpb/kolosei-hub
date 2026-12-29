@@ -1,0 +1,2 @@
+# The standalone player verifies the exact bytes emitted by Vite and the page renderer.
+public/play/machine-elements/** -text

@@ -9,6 +9,16 @@ export function structuredData({ title, description, path, lang, product = false
     { '@type': 'WebPage', '@id': url + '#webpage', url, name: title, description, inLanguage: lang, isPartOf: { '@id': site + '/#website' }, publisher: { '@id': site + '/#organization' }, ...(product ? { about: { '@id': site + '/#linguistpro' } } : {}) },
   ];
   if (product) graph.push({ '@type': 'SoftwareApplication', '@id': site + '/#linguistpro', name: 'LinguistPro', alternateName: 'LinguistPro by Kolosei', url: facts.studio, description: facts.summary[lang as 'en' | 'ru'], applicationCategory: 'EducationalApplication', operatingSystem: 'Web browser', publisher: { '@id': site + '/#organization' }, featureList: ['Hebrew study tables', 'Niqqud and Russian translation', 'Contextual word review with FSRS-6', 'Studio, Reading Room and Mediatheque'], sameAs: [facts.repository] });
+  if (/^\/(?:ru\/)?products\/machine-elements\/$/.test(path)) {
+    const id = site + '/#machine-elements';
+    graph[3].about = { '@id': id };
+    graph.push({
+      '@type': 'SoftwareApplication', '@id': id, name: 'Machine Elements', alternateName: ['Детали машин', 'חלקי מכונות'],
+      url: site + '/play/machine-elements/', description, applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Web browser', softwareVersion: '1.0.0', inLanguage: ['en','ru','he'],
+      publisher: { '@id': site + '/#organization' },
+    });
+  }
   if (path !== '/' && path !== '/ru/') {
     const localizedHome = lang === 'ru' ? '/ru/' : '/';
     graph.push({ '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: [

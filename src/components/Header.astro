@@ -19,11 +19,12 @@ const links = [
   { key: 'media', href: '/products/mediatheque' },
   { key: 'news', href: '/products/news' },
   { key: 'guides', href: '/guides' },
+  { key: 'products', href: '/products' },
   { key: 'agents', href: '/agents' },
 ] as const;
 const isActive = (href: string) => {
   const target = p(href).replace(/\/$/, '') || '/';
-  if (href === '/') return pathname === target;
+  if (href === '/' || href === '/products') return pathname === target;
   return pathname === target || pathname.startsWith(`${target}/`);
 };
 ---

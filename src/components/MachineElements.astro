@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+const {lang} = Astro.props as {lang:'en'|'ru'}
+const ru=lang==='ru'
+const title=ru?'Детали машин':'Machine Elements'
+const description=ru?'Исследуйте работу пяти типов деталей и соединений на 3D-моделях. Методички, формулы и 56 решённых задач с самопроверкой на русском, английском и иврите.':'Explore how rivets, welds, springs, screws and belt drives work in 3D. Five handouts and 56 worked problems with self-checks in English, Hebrew and Russian.'
+const play='/play/machine-elements/'
+const web=play+'?lang='+lang
+const images='/img/machine-elements/'
+const chapters=[
+ {k:'rivets',go:'r-lap',ex:'ex-r04',title:ru?'Заклёпки':'Rivets',summary:ru?'Как найти самую нагруженную заклёпку, если сила проходит мимо центра?':'Which rivet carries the largest load when a force acts off centre?',alt:ru?'Две пластины и семь заклёпок':'Overlapping plates and seven rivets'},
+ {k:'welds',go:'w-throat',ex:'ex-w15',title:ru?'Сварка':'Welds',summary:ru?'Почему одна рукоятка требует двух разных кольцевых швов?':'Why does one handle need two different circular weld sizes?',alt:ru?'Коленчатая рукоятка с силой на конце':'Cranked handle with an end load'},
+ {k:'springs',go:'s-wahl',ex:'ex-s05',title:ru?'Пружины':'Springs',summary:ru?'Что произойдёт после 35 мм хода, когда в работу включится вторая пружина?':'What changes after 35 mm of travel when the second spring engages?',alt:ru?'Вложенные винтовые пружины':'Nested compression springs'},
+ {k:'bolts',go:'b1',ex:'ex-b13',title:ru?'Резьба':'Threads',summary:ru?'Как натяжение строп распределяется между болтами двух проушин?':'How do two lifting eyes share sling tension across their bolts?',alt:ru?'Стропы и две опоры на болтах':'Two bolted lifting eyes and slings'},
+ {k:'belts',go:'l-motion',ex:'ex-l08',title:ru?'Ремни':'Belts',summary:ru?'Насколько сожмётся пружина натяжного ролика при мощности 25 кВт?':'How much does the idler spring compress at 25 kW?',alt:ru?'Клиновые ремни с натяжным роликом':'V-belts with a spring-loaded idler'}
+]
+const heights=[60,120,180,240,300,360]
+const demo=web+'&go=b6&height='
+const unit=ru?'кН':'kN',mm=ru?'мм':'mm'
+const force=(h:number)=>(12+12*h*132/49216).toLocaleString(ru?'ru-RU':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+---
+<BaseLayout title={title} description={description} wide={true} image={images+'share-'+lang+'.jpg'}>
+ <header class="mechanics-intro">
+  <div>
+   <h1>{title}</h1>
+   <p class="pitch">{ru?'Поднимите точку приложения силы. В каком ряду болты придётся затянуть сильнее?':'Raise the point where the force acts. Which row of bolts needs the most preload?'}</p>
+   <p>{ru?'Вращайте модели, раздвигайте детали и сверяйте расчёты с исходными схемами. В пособии пять методичек и 56 задач из двух сессий.':'Rotate assemblies, separate their parts and compare the calculations with the original diagrams. Explore five handouts and 56 worked problems from two terms.'}</p>
+   <div class="btn-row">
+    <a class="btn btn-primary" href={web}>{ru?'Открыть пособие':'Open the handbook'}</a>
+    <a class="btn btn-secondary" href={web+'&go=problems'}>{ru?'К задачнику':'Browse problems'}</a>
+   </div>
+   <div class="languages">
+    <a href={play+'?lang=he'} lang="he" dir="rtl">חלקי מכונות בעברית</a>
+    <a href={play+'?lang='+(ru?'en':'ru')} lang={ru?'en':'ru'}>{ru?'English':'Русский'}</a>
+   </div>
+  </div>
+  <figure class="bracket" data-example data-base={demo}>
+   <div class="plates">
+    {heights.map(h=><img src={images+'bracket-'+h+'.webp'} width="1180" height="704" alt={ru?'Сила влево опрокидывает кронштейн вокруг кромки A':'The leftward force pivots the bracket around edge A'} hidden={h!==180} data-height={h} data-force={force(h)} fetchpriority={h===180?'high':'low'} />)}
+   </div>
+   <figcaption>
+    <div class="results">
+     <label for="lever">{ru?'Высота силы':'Load height'} <bdi>L = <output for="lever" data-length>180</output> {mm}</bdi></label>
+     <div>{ru?'Дальний ряд':'Far row'} <bdi aria-live="polite">Q₃ = <output data-force-value>{force(180)}</output> {unit}</bdi></div>
+    </div>
+    <input id="lever" type="range" value="180" min="60" max="360" step="60" />
+    <div class="try"><span>P = 12 {unit}</span><a href={demo+'180'} data-deep>{ru?'Исследовать в 3D':'Explore in 3D'}</a></div>
+   </figcaption>
+  </figure>
+ </header>
+ <section class="chapter-list">
+  <h2>{ru?'Выберите механизм':'Choose a mechanism'}</h2>
+  <div class="chapter-grid">
+   {chapters.map(c=><article>
+    <a class="to-handout" href={web+'&go='+c.go}>
+      <img src={images+c.k+'.webp'} alt={c.alt} width="680" height="468" loading="lazy" />
+      <h3>{c.title}</h3>
+    </a>
+    <p>{c.summary}</p>
+    <a class="exercise" href={web+'&go='+c.ex}>{ru?'Открыть задачу':'Open problem'}</a>
+   </article>)}
+  </div>
+ </section>
+ <section class="story">
+  <div><h2>{ru?'Где шов нагружен сильнее всего?':'Where is the weld most heavily loaded?'}</h2>
+  <p>{ru?'Проведите пальцем или мышью по контуру швеллера. Посмотрите, где изгиб, кручение и сдвиг дают наибольшее суммарное усилие. В решении проверьте, какой катет нужен шву.':'Drag along the channel weld. See where bending, torsion and shear give the largest combined load. Follow the steps to see which weld leg length is needed.'}</p>
+  <a href={web+'&go=ex-w13&view=probe'}>{ru?'Разобрать задачу о швеллере':'Try the channel problem'}</a></div>
+  <img loading="lazy" src={images+'weld-'+lang+'.webp'} width="1650" height="936" alt={ru?'Исследование нагружения трёхстороннего шва':'Interactive load distribution along a three-sided weld'} />
+ </section>
+ <section class="story reverse">
+  <div><h2>{ru?'От схемы к разбору':'From diagram to solution'}</h2>
+  <p>{ru?'Сопоставьте чертёж и модель, измените размеры, затем откройте формулы. Страницы исходных методичек и соответствующие разделы нусхаона 97002 за январь 2026 года доступны рядом. Расхождения в исходных расчётах поясняются отдельно.':'Compare the drawing with the model, change dimensions and follow each equation. The original handout pages and relevant sections of the January 2026 formula book 97002 are alongside the lesson. Where the worked sources disagree, a separate note explains why.'}</p>
+  <div class="case-links">
+   <a href={web+'&go=b4&view=split'}>{ru?'Открыть схему с эксцентриситетом':'Explore eccentric loading'}</a>
+   <a href={web+'&go=b1&sheet=11'}>{ru?'Случаи нагружения на с. 11–13':'Load cases on pages 11–13'}</a>
+  </div></div>
+  <img loading="lazy" src={images+'source-'+lang+'.webp'} width="1750" height="930" alt={ru?'Болтовое соединение на модели и на плоской схеме':'Bolt group in 3D beside its flat diagram'} />
+ </section>
+ <section class="reading">
+  <h2>{ru?'Учитесь на трёх языках':'Study in three languages'}</h2>
+  <p>{ru?'Меняйте язык на любом шаге. Словарь показывает русский, иврит и английский рядом. Источники открываются на языке оригинала. Для самопроверки введите результат в указанных единицах. Заметки, закладки и пройденные проверки хранятся в браузере. Перенесите их на другое устройство через раздел «Прогресс».':'Switch language at any step. The glossary places English, Hebrew and Russian side by side. Source pages keep their original language. Check your work in the units shown. Notes, bookmarks and passed checks stay in your browser. Transfer them to another device through Progress.'}</p>
+  <div class="btn-row">
+   <a class="btn btn-primary" href={play+'?lang=ru'} lang="ru">Детали машин</a>
+   <a class="btn btn-secondary" href={play+'?lang=he'} lang="he" dir="rtl">חלקי מכונות</a>
+   <a class="btn btn-secondary" href={play+'?lang=en'} lang="en">Machine Elements</a>
+  </div>
+  <p class="small muted">{ru?'Учебная версия 1.0.0. Модели и расчёты предназначены для изучения курса.':'Version 1.0.0. Models and calculations are for coursework.'}</p>
+ </section>
+</BaseLayout>
+<script>
+ const frame=document.querySelector<HTMLElement>('[data-example]')!
+ const range=frame.querySelector<HTMLInputElement>('input')!
+ function updateDemo(){
+   const h=range.value
+   for(const image of frame.querySelectorAll<HTMLImageElement>('img')){
+     image.hidden=image.dataset.height!==h
+     if(!image.hidden)frame.querySelector<HTMLOutputElement>('[data-force-value]')!.value=image.dataset.force!
+   }
+   frame.querySelector<HTMLOutputElement>('[data-length]')!.value=h
+   frame.querySelector<HTMLAnchorElement>('[data-deep]')!.href=frame.dataset.base+h
+ }
+ range.addEventListener('input',updateDemo)
+ updateDemo()
+</script>
+<style>
+ .mechanics-intro{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(1.75rem,4vw,4rem);align-items:center;padding:1.5rem 0 3.5rem}
+ h1{font-size:clamp(2.65rem,4.4vw,4.25rem);line-height:1.04;letter-spacing:-.047em;margin-bottom:1.6rem}
+ h2{font-size:clamp(1.6rem,2.4vw,2rem);line-height:1.16;letter-spacing:-.027em;margin:0 0 1.05rem}
+ .pitch{font-size:clamp(1.12rem,1.6vw,1.35rem);color:var(--fg);line-height:1.45;font-weight:520}
+ .languages{display:flex;gap:1.4rem;margin-top:1rem;font-size:.94rem}
+ figure{margin:0}
+ .bracket{background:#eff5fc;border-radius:18px;color:#19364f;overflow:hidden;border:1px solid #d5e2ee}
+ .bracket img{width:100%;height:auto;display:block}
+ .bracket img[hidden]{display:none}
+ .plates{aspect-ratio:1180/704;overflow:hidden}
+ figcaption{padding:.85rem 1.65rem 1.15rem;border-top:1px solid #d4e2ec;background:#f6fafe}
+ .results,.try{display:flex;align-items:baseline;justify-content:space-between;font-size:.89rem;gap:12px}
+ .results bdi{display:block;font-size:1.18rem;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;color:#104782}
+ #lever{box-sizing:border-box;display:block;accent-color:#1256b2;width:100%;height:29px;cursor:pointer;margin:7px 0}
+ .try a{color:#104782;font-weight:660;border-bottom:1px solid #bad1ed}
+ .chapter-list{border-top:1px solid var(--border);padding:2.6rem 0 3.7rem}
+ .chapter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.25rem;margin-top:1.65rem}
+ article{display:flex;flex-direction:column;gap:.65rem}
+ .to-handout{display:block;color:var(--fg)}
+ .to-handout img{width:100%;height:auto;aspect-ratio:680/468;object-fit:contain;background:#eff5fc;display:block;border-radius:10px}
+ .to-handout h3{margin:.88rem 0 0;font-weight:670}
+ article p{font-size:.94rem;line-height:1.54;margin:0 0 .3rem}
+ .exercise{font-size:.9rem;font-weight:650;align-self:flex-start;margin-top:auto}
+ .story{display:grid;grid-template-columns:1fr 1.45fr;gap:3rem;align-items:center;padding:3.5rem 0;border-top:1px solid var(--border)}
+ .story img{border-radius:12px;border:1px solid var(--border);max-width:100%;height:auto}
+ .story a{font-weight:650}
+ .case-links{display:grid;gap:.72rem;justify-items:start}
+ .reverse{grid-template-columns:1.45fr 1fr}
+ .reverse>div{order:1}
+ .reading{margin-top:1rem;border-top:1px solid var(--border);padding:3rem 0 0}
+ .reading p{max-width:75ch}
+ .reading .small{margin-top:1.8rem}
+ @media(max-width:960px){.chapter-grid{grid-template-columns:repeat(3,1fr);row-gap:2rem}.mechanics-intro{grid-template-columns:1fr 1fr}.story{gap:1.5rem}}
+ @media(max-width:770px){.mechanics-intro,.story{grid-template-columns:1fr}.mechanics-intro{padding-top:0;gap:1.5rem}.reverse div{order:0}.story{padding:2rem 0}.chapter-grid{grid-template-columns:repeat(2,1fr)}}
+ @media(max-width:520px){.results bdi{font-size:.99rem}figcaption{padding:.9rem 1rem}.chapter-grid{display:flex;flex-direction:column;gap:1rem}.chapter-grid article{display:grid;grid-template-columns:120px 1fr;gap:.35rem 1rem;align-items:start;padding:.75rem 0}.to-handout{display:contents}.to-handout img{grid-row:1/4;margin-top:.38rem}.to-handout h3{margin:0}.exercise{grid-column:2}article p{font-size:.88rem}.chapter-list{padding-bottom:2rem}}
+</style>

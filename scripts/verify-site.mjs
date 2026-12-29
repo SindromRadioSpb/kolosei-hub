@@ -1,6 +1,7 @@
 import { readFile, readdir, stat, writeFile, mkdir } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
 import { parse } from 'parse5';
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 
 const root = resolve('dist');
@@ -69,13 +70,29 @@ for (const file of files.filter(f => f.endsWith('.html'))) {
     try {
       const data = JSON.parse(content(n));
       check(data['@graph'].some(n => n['@type'] === 'WebPage' && n.url === canonical && n.inLanguage === lang), `${route}: graph/page mismatch`);
-      if (/\/products\/(linguistpro|reading-room)\/$/.test(route)) check(data['@graph'].some(n => n['@type'] === 'SoftwareApplication'), `${route}: missing app entity`);
+      if (/\/products\/(linguistpro|reading-room|machine-elements)\/$/.test(route)) check(data['@graph'].some(n => n['@type'] === 'SoftwareApplication'), `${route}: missing app entity`);
       check(!/aggregateRating|ratingValue|priceCurrency/.test(JSON.stringify(data)), `${route}: unverified rating or offer`);
     } catch (e) { check(false, `${route}: malformed JSON-LD ${e.message}`); }
   }
   const ogImage = attr(meta('property', 'og:image'), 'content');
   check(ogImage && exists.has(pathFile(new URL(ogImage).pathname)), `${route}: missing OG image`);
   for (const video of tag('video')) check(attr(video, 'autoplay') === undefined, `${route}: autoplay media`);
+}
+const course = 'play/machine-elements/';
+const release = JSON.parse(await readFile(join(root, course, 'version.json'), 'utf8'));
+check(release.product === 'machine-elements' && release.problems > 0 && release.topics > 0, 'Invalid course catalog');
+const packaged = [...exists].filter(f => f.startsWith(course) && f !== course + 'version.json');
+check(packaged.length === release.files && packaged.length === Object.keys(release.sha256).length, 'Unexpected player file count');
+for (const name of packaged) {
+  const bytes = await readFile(join(root, name));
+  check(createHash('sha256').update(bytes).digest('hex') === release.sha256[name.slice(course.length)], 'Player checksum mismatch ' + name);
+}
+for (const prefix of ['', 'ru/']) {
+  const product = prefix + 'products/machine-elements/index.html';
+  check(exists.has(product) && (await document(product)).some(el => attr(el,'href')?.startsWith('/' + course)), 'Missing handbook entry in ' + product);
+  for (const location of [prefix + 'index.html', prefix + 'products/index.html']) {
+    check((await document(location)).some(n => attr(n, 'href') === '/' + prefix + 'products/machine-elements/'), 'Handbook not listed on ' + location);
+  }
 }
 const sitemap = await readFile(join(root, 'sitemap-0.xml'), 'utf8');
 for (const route of routes) check(sitemap.includes(`<loc>${origin}${route}</loc>`), `${route}: absent from sitemap`);

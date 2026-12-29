@@ -5,6 +5,7 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
+    title_ru: z.string().optional(),
     description: z.string(),
     status: z.enum(['active', 'paused', 'archived']),
     publishDate: z.coerce.date(),

@@ -37,5 +37,23 @@ const p = (path: string) => localPath(lang, path);
   <Questions lang={lang} />
   <ChatGPTLesson lang={lang} />
   <section class="agent-invitation"><h2>{ru ? 'Изучаете LinguistPro с ИИ-ассистентом?' : 'Exploring LinguistPro with an AI assistant?'}</h2><p>{ru ? 'Открытая справка собирает возможности, источники и границы доступа. Её можно передать ассистенту, чтобы обсуждать продукт на основе проверяемых фактов.' : 'Our public reference brings together capabilities, sources and access boundaries. Share it with an assistant to discuss the product using checkable facts.'}</p><a href={p('/agents')}>{ru ? 'Справка для людей и агентов' : 'Reference for people and agents'}</a></section>
+  <section class="mechanics-link">
+    <a class="parts-visual" href={p('/products/machine-elements')}>
+      <img src="/img/machine-elements/bolts.webp" loading="lazy" width="680" height="468" alt={ru ? 'Модель двух проушин со стропами' : 'Model of a two-eye lifting sling'} />
+    </a>
+    <div>
+      <h2>{ru ? 'Детали машин' : 'Machine Elements'}</h2>
+      <p>{ru ? 'Как распределяется сила между болтами? Изучайте механику в 3D и решайте задачи по шагам на русском, иврите и английском.' : 'How do bolts share a load? Explore mechanics in 3D and solve problems step by step in English, Hebrew and Russian.'}</p>
+      <a href={p('/products/machine-elements')}>{ru ? 'Открыть интерактивное пособие' : 'Explore the interactive handbook'}</a>
+    </div>
+  </section>
   <section class="founder-line"><h2>{ru ? 'Сделано в Kolosei' : 'Built at Kolosei'}</h2><p>{ru ? 'Независимая студия Петра Колосея. Мы соединяем инструменты иврита, работу с источниками и внимательный подход к учебным данным.' : 'An independent studio run by Peter Kolosei. We bring together Hebrew language tools, source-grounded materials and care for learning data.'}</p><div class="inline-links"><a href={facts.repository}>{ru ? 'Код LinguistPro на GitHub' : 'LinguistPro source code on GitHub'}</a><a href={p('/about')}>{ru ? 'О студии' : 'About the studio'}</a><a href={p('/products')}>{ru ? 'Другие проекты' : 'Other projects'}</a><a href={p('/contact')}>{ru ? 'Связаться' : 'Get in touch'}</a></div></section>
 </BaseLayout>
+<style>
+  .mechanics-link{display:grid;grid-template-columns:minmax(190px,300px) 1fr;align-items:center;gap:2.5rem;margin-top:4rem;border-block:1px solid var(--border);padding:2.3rem 0}
+  .mechanics-link img{display:block;width:100%;height:auto;border-radius:10px}
+  .mechanics-link h2{margin:0 0 .8rem;font-size:1.8rem}
+  .mechanics-link p{max-width:60ch}
+  .mechanics-link a{font-weight:600}
+  @media(max-width:600px){.mechanics-link{grid-template-columns:1fr;gap:1.2rem}.parts-visual{max-width:290px}}
+</style>
