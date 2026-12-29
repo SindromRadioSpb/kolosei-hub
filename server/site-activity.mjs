@@ -57,15 +57,18 @@ export function createActivityHandler({ fetcher = fetch, now = Date.now, cache, 
     Object.entries(metadata).every(([key, expected]) => value[key] === expected) &&
     ['available', 'unavailable'].includes(value.state) && Date.parse(value.expiresAt) > now();
 
-  async function load(env) {
-    if (local && valid(local)) return local;
+  async function load(env, refresh) {
     try {
       const saved = await cache?.match(cacheKey);
       if (saved) {
         const value = await saved.json();
-        if (valid(value)) { local = value; return value; }
+        if (valid(value)) {
+          if (pending === refresh) local = value;
+          return value;
+        }
       }
     } catch { /* Cache failure must not break the site. */ }
+    if (pending !== refresh && local && valid(local)) return local;
     const fetchedAt = now();
     const range = queryBuilder(fetchedAt);
     const base = { schemaVersion, ...metadata,
@@ -107,17 +110,32 @@ export function createActivityHandler({ fetcher = fetch, now = Date.now, cache, 
     } finally { clearTimeout(timer); }
     const ttl = payload.state === 'available' ? CONFIG.ttl : CONFIG.errorTtl;
     payload.expiresAt = new Date(fetchedAt + ttl * 1000).toISOString();
+    if (pending !== refresh) return payload;
     local = payload;
     try { await cache?.put(cacheKey, response(payload, ttl)); } catch { /* Best effort. */ }
     return payload;
   }
 
-  return async function handle({ request, env }) {
+  return async function handle(context) {
+    const { request, env } = context;
     if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, {
       status: 405, headers: { ...headers, Allow: 'GET, HEAD', 'Cache-Control': 'no-store' },
     });
-    if (!pending) pending = load(env).finally(() => { pending = undefined; });
-    const payload = await pending;
+    let payload = local;
+    if (!payload || !valid(payload)) {
+      // A visitor can navigate from a product page to its player before the
+      // aggregate is ready. Keep that one refresh alive on client disconnect.
+      // An abandoned promise must never block later requests to this isolate.
+      if (!pending || now() - pending.started > timeout + 1000) {
+        const refresh = { started: now() };
+        pending = refresh;
+        refresh.ready = load(env, refresh).finally(() => {
+          if (pending === refresh) pending = undefined;
+        });
+        context.waitUntil?.(refresh.ready.then(() => undefined, () => undefined));
+      }
+      payload = await pending.ready;
+    }
     // Never extend a cached payload's original expiration.
     const ttl = Math.max(0, Math.min(60, Math.floor((Date.parse(payload.expiresAt) - now()) / 1000)));
     const result = response(payload, ttl);

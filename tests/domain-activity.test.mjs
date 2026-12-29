@@ -96,3 +96,52 @@ test('banner and privacy copy use the domain metric, with visible caveats and no
     assert.match(privacy, /IP/);
   }
 });
+
+test('a pending public counter refresh is protected when the product page closes', async () => {
+  const work = [];
+  let finish;
+  const handle = createDomainActivityHandler({
+    now: () => now, timeout: 250,
+    fetcher: () => new Promise(resolve => { finish = resolve; }),
+  });
+  const first = handle({ ...context, waitUntil(promise) { work.push(promise); } });
+  const second = handle(context);
+  await Promise.resolve();
+  finish(Response.json(body(144)));
+  const [a, b] = await Promise.all([first, second]);
+  assert.equal((await a.json()).uniqueVisitors, 144);
+  assert.equal((await b.json()).uniqueVisitors, 144);
+  assert.equal(work.length, 1);
+  // Only the settlement is retained. The request, token and Response remain private.
+  assert.equal(await work[0], undefined);
+});
+
+test('an abandoned cache read cannot leave subsequent product visits waiting forever', async () => {
+  let clock = now, resume, calls = 0;
+  const cache = {
+    match: async () => {
+      calls++;
+      if (calls === 1) return new Promise(resolve => { resume = resolve; });
+      return undefined;
+    },
+    put: async () => {},
+  };
+  const handle = createDomainActivityHandler({
+    now: () => clock, timeout: 100, cache,
+    fetcher: async () => Response.json(body(222)),
+  });
+  const first = handle(context);
+  clock += 8000;
+  const later = handle(context);
+  const started = calls;
+  const snapshot = await (await createDomainActivityHandler({
+    now: () => now, fetcher: async () => Response.json(body(111)),
+  })(context)).json();
+  const latest = started === 2 ? await later : null;
+  resume(Response.json(snapshot));
+  await first;
+  assert.equal(started, 2);
+  assert.equal((await latest.json()).uniqueVisitors, 222);
+  assert.equal((await (await handle(context)).json()).uniqueVisitors, 222);
+  assert.equal(calls, 2);
+});
