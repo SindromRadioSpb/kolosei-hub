@@ -1,5 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
+import { readFileSync } from 'node:fs'
+const course=JSON.parse(readFileSync('public/play/machine-elements/version.json','utf8')) as {
+ version:string
+ problems:number
+ configurations:number
+ formulaBookPages:number
+ overview:{height:number;preload:number}[]
+}
 const {lang} = Astro.props as {lang:'en'|'ru'}
 const ru=lang==='ru'
 const title=ru?'Детали машин':'Machine Elements'
@@ -9,15 +17,15 @@ const web=play+'?lang='+lang
 const images='/img/machine-elements/'
 const chapters=[
  {k:'rivets',go:'r-lap',ex:'ex-r04',title:ru?'Заклёпки':'Rivets',summary:ru?'Как найти самую нагруженную заклёпку, если сила проходит мимо центра?':'Which rivet carries the largest load when a force acts off centre?',alt:ru?'Две пластины и семь заклёпок':'Overlapping plates and seven rivets'},
- {k:'welds',go:'w-throat',ex:'ex-w15',title:ru?'Сварка':'Welds',summary:ru?'Почему одна рукоятка требует двух разных кольцевых швов?':'Why does one handle need two different circular weld sizes?',alt:ru?'Коленчатая рукоятка с силой на конце':'Cranked handle with an end load'},
+ {k:'welds',go:'w-throat',ex:'ex-w15',title:ru?'Сварка':'Welds',summary:ru?'Почему одна рукоятка требует двух разных кольцевых швов?':'Why does one handle need two different circular weld sizes?',alt:ru?'Коленчатая рукоятка и два кольцевых шва':'Cranked handle with two circular welds'},
  {k:'springs',go:'s-wahl',ex:'ex-s05',title:ru?'Пружины':'Springs',summary:ru?'Что произойдёт после 35 мм хода, когда в работу включится вторая пружина?':'What changes after 35 mm of travel when the second spring engages?',alt:ru?'Вложенные винтовые пружины':'Nested compression springs'},
  {k:'bolts',go:'b1',ex:'ex-b13',title:ru?'Резьба':'Threads',summary:ru?'Как натяжение строп распределяется между болтами двух проушин?':'How do two lifting eyes share sling tension across their bolts?',alt:ru?'Стропы и две опоры на болтах':'Two bolted lifting eyes and slings'},
  {k:'belts',go:'l-motion',ex:'ex-l08',title:ru?'Ремни':'Belts',summary:ru?'Насколько сожмётся пружина натяжного ролика при мощности 25 кВт?':'How much does the idler spring compress at 25 kW?',alt:ru?'Клиновые ремни с натяжным роликом':'V-belts with a spring-loaded idler'}
 ]
-const heights=[60,120,180,240,300,360]
+const heights=course.overview.map(row=>row.height)
 const demo=web+'&go=b6&height='
 const unit=ru?'кН':'kN',mm=ru?'мм':'mm'
-const force=(h:number)=>(12+12*h*132/49216).toLocaleString(ru?'ru-RU':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+const force=(h:number)=>course.overview.find(row=>row.height===h)!.preload.toLocaleString(ru?'ru-RU':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
 ---
 <BaseLayout title={title} description={description} wide={true} image={images+'share-'+lang+'.jpg'}>
  <header class="mechanics-intro">
@@ -76,6 +84,18 @@ const force=(h:number)=>(12+12*h*132/49216).toLocaleString(ru?'ru-RU':'en-US',{m
   </div></div>
   <img loading="lazy" src={images+'source-'+lang+'.webp'} width="1750" height="930" alt={ru?'Болтовое соединение на модели и на плоской схеме':'Bolt group in 3D beside its flat diagram'} />
  </section>
+ <section class="story">
+  <div>
+   <h2>{ru?'Что изменит вторая сила?':'What changes with a second force?'}</h2>
+   <p>{ru?'Приложите две одинаковые силы к противоположным краям двутавра. Почему кручение исчезает, а усилие в шве растёт? Сопоставьте рисунок из задачи, схему и модель, затем откройте «Решение» и сравните варианты.':'Apply equal forces at opposite edges of an I-section. Why does the torque disappear while the weld load increases? Compare the original drawing, load diagram and model, then open Solution to compare the two cases.'}</p>
+   <div class="case-links">
+    <a href={web+'&go=ex-w08&view=split'}>{ru?'Нагрузить одну сторону':'Load one side'}</a>
+    <a href={web+'&go=ex-w08&view=split&case=1'}>{ru?'Приложить вторую силу':'Add the second force'}</a>
+    <a href={web+'&go=ex-w09&view=split&case=1'}>{ru?'Повернуть другой двутавр на 90°':'Rotate another I-section by 90°'}</a>
+   </div>
+  </div>
+  <img loading="lazy" src={images+'cases-'+lang+'.webp'} width="1650" height="936" alt={ru?'Двутавр у опоры с двумя нагрузками, расчётная схема и исходный рисунок':'I-section with two loads, its load diagram and the printed drawing'} />
+ </section>
  <section class="reading">
   <h2>{ru?'Учитесь на трёх языках':'Study in three languages'}</h2>
   <p>{ru?'Меняйте язык прямо на странице методички или в ходе решения. В словаре 163 термина на русском, иврите и английском. Источники открываются на языке оригинала. Для самопроверки введите результат в указанных единицах. Заметки, закладки и пройденные проверки хранятся в браузере. Перенесите их на другое устройство через раздел «Прогресс».':'Switch languages while reading a handout or solving a problem. Compare 163 terms in English, Hebrew and Russian side by side. Source pages keep their original language. Check your work in the units shown. Notes, bookmarks and passed checks stay in your browser. Transfer them to another device through Progress.'}</p>
@@ -84,7 +104,7 @@ const force=(h:number)=>(12+12*h*132/49216).toLocaleString(ru?'ru-RU':'en-US',{m
    <a class="btn btn-secondary" href={play+'?lang=he'} lang="he" dir="rtl">חלקי מכונות</a>
    <a class="btn btn-secondary" href={play+'?lang=en'} lang="en">Machine Elements</a>
   </div>
-  <p class="small muted">{ru?'Версия 1.0.2. Модели и расчёты предназначены для изучения курса.':'Version 1.0.2. Models and calculations are for coursework.'}</p>
+  <p class="small muted">{ru?`Версия ${course.version} · ${course.problems} задач, ${course.configurations} расчётных вариантов и ${course.formulaBookPages} страница нусхаона. Модели и расчёты предназначены для изучения курса.`:`Version ${course.version} · ${course.problems} problems, ${course.configurations} configurations and ${course.formulaBookPages} formula book pages. Models and calculations are for coursework.`}</p>
  </section>
 </BaseLayout>
 <script>
