@@ -19,9 +19,9 @@ export const shikmona = {
   dial: 'В опыте на круглость и биение измените смещение оси и поверните вал. Сравните показания индикатора на одном угле поворота при смещениях 50, 40 и 0 мкм.',
   links: ['Позиционный допуск','Круглость и биение'], dialAlt: 'Индикатор виртуального стенда у вала',
   coast: 'Мастерская и берег Шикмоны',
-  walk: 'Выберите «Береговая тропа», чтобы пройти вдоль воды, или «Служебный проезд», чтобы увидеть институт со стороны ограды. В режиме наблюдения доступны 16 ракурсов. Под корпусом повернитесь к окнам и сравните надписи и форму проёмов с панорамой №21.',
+  walk: 'Выберите «Береговая тропа», чтобы пройти вдоль воды, или «Служебный проезд», чтобы увидеть институт со стороны ограды. Разверните прогулку на весь экран и переключайтесь между шестью стартовыми точками и 16 видами для наблюдения. Под корпусом повернитесь к окнам и сравните надписи и форму проёмов с панорамой №21.',
   ref: 'Кнопка «Сравнить с фотографией» ставит натурный снимок рядом с контрольным видом модели. В обходе доступны 23 избранные фотографии и дополнительные виды рифа и кровли. Переключайте день и дождь, чтобы рассмотреть воду и бетон при разном свете. Размеры скрытых частей здания оценены по снимкам.',
-  movie: '36 секунд записи из приложения со звуком моря и дождя.',
+  movie: 'Прогулка от рифа до входа в институт. Запись из приложения, 37 секунд без звука.',
   offline: 'Для класса и работы без интернета',
   kit: 'Комплект Windows x64 содержит все уроки, модели, среду запуска, руководства преподавателя и рабочие листы на трёх языках, фотосверку и демонстрации. Распакуйте архив целиком и откройте «Запустить лабораторию.cmd». Числовые примеры и установки предназначены для обучения.',
   download: 'Скачать для Windows x64', guide: 'Руководство преподавателя · PDF', source: 'Исходники на GitHub', files: 'Файлы выпуска и контрольные суммы'
@@ -46,9 +46,9 @@ export const shikmona = {
   dial: 'In the circularity and runout experiment, change the axis offset and rotate the shaft. Compare indicator readings at the same angle with offsets of 50, 40 and 0 µm.',
   links: ['Position course','Circularity and runout'], dialAlt: 'Virtual dial indicator at the shaft',
   coast: 'The workshop and the Shikmona coast',
-  walk: 'Choose Shore path to walk along the water or Service road to see the institute from the fence. Observation mode offers 16 viewpoints. Under the building, turn towards the windows and compare the markings and recesses with panorama 21.',
+  walk: 'Choose Shore path to walk along the water or Service road to see the institute from the fence. Open the full-screen view to switch between six walking starts and 16 observation points. Under the building, turn towards the windows and compare the markings and recesses with panorama 21.',
   ref: 'Photo comparison places a reference photograph beside the corresponding model view. It includes 23 selected images and additional references for the reef and roof. Switch between daylight and rain to inspect the water and concrete. Hidden dimensions are estimates based on photographs.',
-  movie: '36 seconds recorded in the application, with surf and rain.',
+  movie: 'From the reef to the institute entrance. A silent 37-second walk recorded in the app.',
   offline: 'Teaching and offline use',
   kit: 'The Windows x64 kit includes all lessons, models, the runtime, teacher guides and learner worksheets in all three languages, photo comparisons and demonstrations. Extract the entire archive and launch Start.cmd. The setups and numerical examples are for teaching.',
   download:'Download for Windows x64', guide:'Teacher guide · PDF', source:'Source on GitHub', files:'Release files and checksums'
