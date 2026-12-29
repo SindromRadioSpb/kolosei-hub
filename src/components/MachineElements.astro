@@ -63,7 +63,7 @@ const force=(h:number)=>(12+12*h*132/49216).toLocaleString(ru?'ru-RU':'en-US',{m
  </section>
  <section class="story">
   <div><h2>{ru?'Где шов нагружен сильнее всего?':'Where is the weld most heavily loaded?'}</h2>
-  <p>{ru?'Проведите пальцем или мышью по контуру швеллера. Посмотрите, где изгиб, кручение и сдвиг дают наибольшее суммарное усилие. В решении проверьте, какой катет нужен шву.':'Drag along the channel weld. See where bending, torsion and shear give the largest combined load. Follow the steps to see which weld leg length is needed.'}</p>
+  <p>{ru?'Сравните усилия в четырёх точках шва. Выберите сдвиг, изгиб или кручение и проведите по контуру швеллера. В расчёте под рисунком видно, как из максимального усилия получить катет.':'Compare line loads at the four corners. Select shear, bending or torsion and drag along the channel weld. The calculation below the diagram shows how the peak load determines the leg length.'}</p>
   <a href={web+'&go=ex-w13&view=probe'}>{ru?'Разобрать задачу о швеллере':'Try the channel problem'}</a></div>
   <img loading="lazy" src={images+'weld-'+lang+'.webp'} width="1650" height="936" alt={ru?'Исследование нагружения трёхстороннего шва':'Interactive load distribution along a three-sided weld'} />
  </section>
@@ -84,7 +84,7 @@ const force=(h:number)=>(12+12*h*132/49216).toLocaleString(ru?'ru-RU':'en-US',{m
    <a class="btn btn-secondary" href={play+'?lang=he'} lang="he" dir="rtl">חלקי מכונות</a>
    <a class="btn btn-secondary" href={play+'?lang=en'} lang="en">Machine Elements</a>
   </div>
-  <p class="small muted">{ru?'Версия 1.0.1. Модели и расчёты предназначены для изучения курса.':'Version 1.0.1. Models and calculations are for coursework.'}</p>
+  <p class="small muted">{ru?'Версия 1.0.2. Модели и расчёты предназначены для изучения курса.':'Version 1.0.2. Models and calculations are for coursework.'}</p>
  </section>
 </BaseLayout>
 <script>
