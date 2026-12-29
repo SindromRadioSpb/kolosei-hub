@@ -1,6 +1,6 @@
 {
   "product": "machine-elements",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "locales": [
     "he",
     "ru",
@@ -14,7 +14,7 @@
   "steps": 222,
   "answers": 206,
   "sourcePages": 273,
-  "bytes": 84046529,
+  "bytes": 84076968,
   "files": 576,
   "sha256": {
     "THIRD-PARTY.txt": "e92ec0ecbea18df8bf0a5a7f22fe57c4cafd5cd3e725a0f07579cee62496142a",
@@ -85,8 +85,8 @@
     "assets/heebo-math-wght-normal-9gsQVfT-.woff2": "75dd1921c5eb014d83b32b864ea8d2f10f595ab5b25b166d06391fde1cc84cd1",
     "assets/heebo-symbols-wght-normal-CDk8D5aH.woff2": "2fd251daf4ac2cc74a06acdb3d3c1037003a09b55709a60ea8e0bc7883721b3d",
     "assets/ibm-plex-mono-latin-500-normal-drBo8nZk.woff2": "4ae77c15808b998b83d3927645b467fd8e6da04a11394f33477a37dac67a99fd",
-    "assets/index-9bRz6DYc.js": "2c02fcadc0ba13c4b20dcd321be4fe7c8d9d42722514122dadb8c876e8951264",
-    "assets/index-Dwjn482Q.css": "4170c2260463d2f59527858b50226ee64b03279a75322ebde4a1b62e7cb38838",
+    "assets/index-C8Utpaa0.css": "ca2d9bc2cb4c4665b44662f957ddbd634f6b5d1f207455cc159a794312e77043",
+    "assets/index-RCdgMBmY.js": "13b710653036688120eb4ab2bb4d48a1563a19419f1b65fdbbea9426dc4f42f1",
     "assets/manrope-cyrillic-wght-normal-CxyjsQmI.woff2": "b287fa8950a9aea1449d095c51ff15270517acad8397b4ccfa273932628426b5",
     "assets/manrope-extra-wght-normal-3zZWPSWo.woff2": "3096b36f3af82e3eb695092eacbc4f4d521c25c30a19612734f00ec8b59b3531",
     "assets/manrope-greek-wght-normal-v5EedjdI.woff2": "2e7fd7d72c7599f23eec789878f44ed01769d632fec10d12be6d003c87c2d4b1",
@@ -94,7 +94,7 @@
     "assets/manrope-latin-wght-normal-DJf-PKTH.woff2": "8f0d4877beac82c6ff9ebc3ea7192e5e711aec7dd6dce36fb82f1461544c4a46",
     "assets/manrope-vietnamese-wght-normal-DbIfQeFN.woff2": "baec5db5c89d4a536a8d23f2d982e5cf34cd72b49aa0206d6fd6d7a39104a944",
     "assets/mechanisms-DqYoi8jO.js": "537b525005557e144c779ae913d4120381b784a2243290f90ca44f6929bdfdbc",
-    "assets/viewer-DuWByalC.js": "09f54ff030b5830bc62ebe21f3b67a1ccf217263f38a7285a4c31783bfcc0bff",
+    "assets/viewer-CRwMwZYu.js": "a6dbf530f5dd427380a7252dca829439eda79356d767f390108b6269660c69ce",
     "figures/ex-b01.webp": "164e1fa8a51a5c832224ecdfc8d2229973f54a3080929798bd6cf1746211979b",
     "figures/ex-b02.webp": "f641978cea793f184acad36cc0d2598d172d6dd64bed47ace1d474178f8eef31",
     "figures/ex-b03.webp": "eb6f0a2e656aa4049f1df194545c74b34421fd2ac374e2a8ddc82666495314cf",
@@ -151,7 +151,7 @@
     "figures/ex-w15.webp": "f5bf919c4550b3c47e8759e91a88f936eb7b10947b131b1993f0a9deddd4881a",
     "figures/ex-w16.webp": "e5e0362fc35573d056a1c72b52cccb16db80f593bb01621ab239b55b587ff63e",
     "figures/ex-w17.webp": "5e24a1b2b5e24b406687448f04415168de33a770e6f3dae477448fea225b0b10",
-    "index.html": "39743c23e9635d44312b38b4027baad32515f0d7113d6476bfadeb2082d60859",
+    "index.html": "d1492ed464c56653d2b4607370ce50a1051e0e84fe5f9360dbf3edf619c634c3",
     "manifest.webmanifest": "a2aff9a4586e6c78ae722079ea8e9ab07c66c9c2318be6addec40febdaf7b677",
     "nut.svg": "416b8fd5a1436f7ad586d6cfdf2092adfa1d20dd87a731ca28fc4d139cbf9199",
     "pages/18-1.webp": "89eb94a8529338edd97ee028abc9b15074cee0c1bab0497a7b4e3c01e11053a2",
@@ -590,7 +590,7 @@
     "work/9-4.webp": "a2f0ca6d6d037ce3d973025fe461d7909852d8de7b0920929f6320f4fa9051cc",
     "work/9-5.webp": "ad149a6c46234cf37d6de302ce2e5374b1b709974b7c28671316badc78aa1aaf",
     "work/9-6.webp": "98e2d246fdc9c0f3caaee3cd3dc722ff42963740797ac39b2edcff3484ce891a",
-    "work/9-7.webp": "47c0c923946b1133464be974689738c0297b3b4dd4ee7c57a811fac199cdc3a5",
+    "work/9-7.webp": "c3c0115a9023bd9e9092aa50f4f49f8ea6c8f9c4fb8986f867cc8630d410ff13",
     "work/9-8.webp": "834a82c8a0f537f9d3e77a115cd05d34dcdd05ced1a6228156f2977ba787b906",
     "work/9-9.webp": "851e721033b2477b50c7a203587585f3d59bdfbfd31468a8b05c0df859020b3b"
   }
