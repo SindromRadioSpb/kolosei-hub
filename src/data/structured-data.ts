@@ -15,7 +15,7 @@ export function structuredData({ title, description, path, lang, product = false
     graph.push({
       '@type': 'SoftwareApplication', '@id': id, name: 'Machine Elements', alternateName: ['Детали машин', 'חלקי מכונות'],
       url: site + '/play/machine-elements/', description, applicationCategory: 'EducationalApplication',
-      operatingSystem: 'Web browser', softwareVersion: '1.0.2', inLanguage: ['en','ru','he'],
+      operatingSystem: 'Web browser', softwareVersion: '1.0.3', inLanguage: ['en','ru','he'],
       publisher: { '@id': site + '/#organization' },
     });
   }
