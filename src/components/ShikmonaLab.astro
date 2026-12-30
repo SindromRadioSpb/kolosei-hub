@@ -8,7 +8,7 @@ const repo = 'https://github.com/SindromRadioSpb/shikmona-lab';
 ---
 <BaseLayout title={t.name} description={t.intro} wide={true} image={'/media/shikmona-reef-0100.webp'}>
   <header class="intro">
-    <p class="muted">{t.release} · 0.10.0</p>
+    <p class="muted">{t.release} · 0.11.0</p>
     <h1>{t.name}</h1><p class="lead">{t.intro}</p>
     <div class="btn-row"><a class="btn btn-primary" href={start}>{t.open}</a><a class="btn btn-secondary" lang="he" dir="rtl" href={play+'?lang=he'}>שיעורים בעברית</a><a class="btn btn-secondary" href={start+'&start=reef'}>{t.sea}</a></div>
     <p class="small muted">{t.language}</p>
@@ -25,8 +25,8 @@ const repo = 'https://github.com/SindromRadioSpb/shikmona-lab';
     <figure><video controls playsinline preload="none" poster={'/media/shikmona-facade-0100.webp'} aria-label={t.movie} src={'/media/shikmona-0100.mp4'}></video><figcaption>{t.movie}</figcaption></figure>
   </section>
   <section><h2>{t.offline}</h2><p>{t.kit}</p>
-    <div class="btn-row"><a class="btn btn-secondary" href={repo+'/releases/download/v0.10.0/Metrology-Lab-0.10.0-Windows-x64.zip'}>{t.download}</a><a class="btn btn-secondary" href={play+(Astro.props.lang==='ru'?'media/guide.pdf':'media/teacher-guide-en.pdf')}>{t.guide}</a></div>
-    <p><a href={repo}>{t.source}</a> · <a href={repo+'/releases/tag/v0.10.0'}>{t.files}</a></p>
+    <div class="btn-row"><a class="btn btn-secondary" href={repo+'/releases/download/v0.11.0/Metrology-Lab-0.11.0-Windows-x64.zip'}>{t.download}</a><a class="btn btn-secondary" href={play+(Astro.props.lang==='ru'?'media/guide.pdf':'media/teacher-guide-en.pdf')}>{t.guide}</a></div>
+    <p><a href={repo}>{t.source}</a> · <a href={repo+'/releases/tag/v0.11.0'}>{t.files}</a></p>
   </section>
 </BaseLayout>
 <style>
