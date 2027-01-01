@@ -6,14 +6,14 @@ const play = '/play/shikmona-lab/';
 const start = play + '?lang=' + Astro.props.lang;
 const repo = 'https://github.com/SindromRadioSpb/shikmona-lab';
 ---
-<BaseLayout title={t.name} description={t.intro} wide={true} image={'/media/shikmona-reef-0100.webp'}>
+<BaseLayout title={t.name} description={t.intro} wide={true} image={'/media/shikmona-post-0120.webp'}>
   <header class="intro">
-    <p class="muted">{t.release} · 0.11.0</p>
+    <p class="muted">{t.release} · 0.12.0</p>
     <h1>{t.name}</h1><p class="lead">{t.intro}</p>
-    <div class="btn-row"><a class="btn btn-primary" href={start}>{t.open}</a><a class="btn btn-secondary" lang="he" dir="rtl" href={play+'?lang=he'}>שיעורים בעברית</a><a class="btn btn-secondary" href={start+'&start=reef'}>{t.sea}</a></div>
+    <div class="btn-row"><a class="btn btn-primary" href={start}>{t.open}</a><a class="btn btn-secondary" lang="he" dir="rtl" href={play+'?lang=he'}>שיעורים בעברית</a><a class="btn btn-secondary" href={start+'#/tide/orbit/promenade/walk/day'}>{t.park}</a></div>
     <p class="small muted">{t.language}</p>
   </header>
-  <figure class="hero"><img src={'/media/shikmona-reef-0100.webp'} alt={t.hero} /><figcaption>{t.hero}</figcaption></figure>
+  <figure class="hero"><a href={start+'#/tide/orbit/survey/photo/sunset'}><img width="1440" height="720" src={'/media/shikmona-post-0120.webp'} alt={t.hero} /></a><figcaption>{t.hero}</figcaption></figure>
   <section><h2>{t.course}</h2><p>{t.study}</p>
     <dl>{t.groups.map(([name,topics])=><div><dt>{name}</dt><dd>{topics}</dd></div>)}</dl>
   </section>
@@ -21,12 +21,18 @@ const repo = 'https://github.com/SindromRadioSpb/shikmona-lab';
     <p><a href={start+'&start=position'}>{t.links[0]}</a> · <a href={start+'&start=compare'}>{t.links[1]}</a></p></div>
     <img loading="lazy" src={play+'media/bench.jpg'} alt={t.dialAlt} />
   </section>
-  <section><h2>{t.coast}</h2><p>{t.walk}</p><p>{t.ref}</p>
-    <figure><video controls playsinline preload="none" poster={'/media/shikmona-facade-0100.webp'} aria-label={t.movie} src={'/media/shikmona-0100.mp4'}></video><figcaption>{t.movie}</figcaption></figure>
+  <section><h2>{t.coast}</h2><p>{t.walk}</p>
+    <div class="btn-row">
+      <a class="btn btn-secondary" href={start+'#/tide/orbit/survey/photo/sunset'}>{t.evening}</a>
+      <a class="btn btn-secondary" href={start+'#/tide/orbit/railway/photo/day'}>{t.train}</a>
+      <a class="btn btn-secondary" href={start+'#/tide/orbit/sanderlings/photo/day'}>{t.birds}</a>
+      <a class="btn btn-secondary" href={start+'&start=reef'}>{t.sea}</a>
+    </div><p>{t.ref}</p>
+    <figure><video controls playsinline preload="none" poster={'/media/shikmona-hill-0120.webp'} aria-label={t.movie} src={'/media/shikmona-0120.mp4'}></video><figcaption>{t.movie} <a href="https://orangefreesounds.com/train-noise/">Train Noise</a> · Alexander · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · {t.audioEdit}</figcaption></figure>
   </section>
   <section><h2>{t.offline}</h2><p>{t.kit}</p>
-    <div class="btn-row"><a class="btn btn-secondary" href={repo+'/releases/download/v0.11.0/Metrology-Lab-0.11.0-Windows-x64.zip'}>{t.download}</a><a class="btn btn-secondary" href={play+(Astro.props.lang==='ru'?'media/guide.pdf':'media/teacher-guide-en.pdf')}>{t.guide}</a></div>
-    <p><a href={repo}>{t.source}</a> · <a href={repo+'/releases/tag/v0.11.0'}>{t.files}</a></p>
+    <div class="btn-row"><a class="btn btn-secondary" href={repo+'/releases/download/v0.12.0/Metrology-Lab-0.12.0-Windows-x64.zip'}>{t.download}</a><a class="btn btn-secondary" href={play+(Astro.props.lang==='ru'?'media/guide.pdf':'media/teacher-guide-en.pdf')}>{t.guide}</a></div>
+    <p><a href={repo+'/tree/v0.12.0'}>{t.source}</a> · <a href={repo+'/releases/tag/v0.12.0'}>{t.files}</a></p>
   </section>
 </BaseLayout>
 <style>

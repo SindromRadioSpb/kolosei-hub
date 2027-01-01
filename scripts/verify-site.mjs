@@ -59,6 +59,14 @@ for (const file of files.filter(f => f.endsWith('.html'))) {
       const target = pathFile(url.pathname);
       check(exists.has(target), `${route}: missing local asset/link ${value}`);
       if (url.hash && exists.has(target) && target.endsWith('.html')) {
+        // Shikmona's camera links are hash routes. A valid combination
+        // of light, movement mode and location has a bundled preview.
+        if (target === 'play/shikmona-lab/index.html' && url.hash.startsWith('#/tide/orbit/')) {
+          const match = /^#\/tide\/orbit\/([a-z]+)\/(walk|photo)\/(day|sunset|rain)$/.exec(url.hash);
+          const prefix = match && `play/shikmona-lab/assets/${match[3]}-${match[2] === 'walk' ? 'walk' : 'observe'}-${match[1]}-`;
+          check(prefix && [...exists].some(file => file.startsWith(prefix) && file.endsWith('.webp')), `${route}: invalid Shikmona view ${value}`);
+          continue;
+        }
         const targetNodes = await document(target);
         check(targetNodes.some(n => attr(n, 'id') === decodeURIComponent(url.hash.slice(1))), `${route}: missing anchor ${value}`);
       }

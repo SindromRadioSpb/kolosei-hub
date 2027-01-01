@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { pipeline } from 'node:stream/promises';
 import { execFileSync } from 'node:child_process';
 
-const source = 'https://github.com/SindromRadioSpb/shikmona-lab/releases/download/v0.11.0/shikmona-web-0.11.0.tar.gz';
-const expected = 'dd78f9ebc52264ea5042a1ec60dc4022a363d1c6c7776a7685c3a77ff126fe05';
+const source = 'https://github.com/SindromRadioSpb/shikmona-lab/releases/download/v0.12.0/shikmona-web-0.12.0.tar.gz';
+const expected = '1b81d209710c52121ea95bc31210e06b6824d867b767abbbff023a5d51db1ffb';
 
 // Include only the project release whose bytes were reviewed for this website version.
 export default function shikmonaRelease() {
