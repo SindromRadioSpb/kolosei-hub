@@ -5,7 +5,7 @@ export const shikmona = {
   open: 'Открыть каталог уроков', sea: 'Выйти на риф в 3D', language: 'Все 22 практикума доступны на русском, английском и иврите. Язык выбирается в верхней панели и в автономном комплекте для Windows. Для интерактивной 3D-сцены нужен браузер с WebGL 2.',
   shore: 'Прогулка по берегу', surf: 'У кромки прибоя', south: 'Южный фасад на закате', cycle: 'К Бат-Галиму на велосипеде', crab: 'Мраморный краб', shoal: 'Рыбы у рифа', station: 'Метеостанция', yacht: 'Яхта на закате', credits: 'Источники и лицензии',
   park: 'Прогулка по холму', evening: 'Полевые наблюдения на закате', train: 'Поезд у моря', birds: 'Песчанки у прибоя',
-  hero: 'Океанографический институт на закате. Откройте сцену и пройдите по берегу к корпусу.',
+  hero: 'Океанографический институт в сумерках. Откройте сцену и обойдите здание.',
   course: '22 практикума',
   study: 'В четырёх вводных уроках можно сравнить показания и разобрать готовые расчёты. Каждый из 18 геометрических практикумов открывается в режиме «Исследование». Покажите модель классу, затем выберите «Занятие» для выполнения заданий. Журнал сохраняет прогресс отдельно от свободных опытов. Окружение включается кнопкой «Мир».',
   groups: [
@@ -22,8 +22,8 @@ export const shikmona = {
   links: ['Позиционный допуск','Круглость и биение'], dialAlt: 'Индикатор виртуального стенда у вала',
   coast: 'Мастерская и берег Шикмоны',
   walk: 'Выберите одно из 8 мест прогулки или 32 наблюдений. Пока открывается 3D, переключайте места и освещение. Поверните взгляд, чтобы остановить сопровождение, или нажмите ↺, чтобы вернуться к объекту. Для ходьбы используйте WASD, для бега — Shift, для прыжка — пробел. На телефоне есть джойстик и кнопка прыжка.',
-  ref: 'Здание института построено по размерам с фотографий, цвет стен и земли сверен с ними на закате. Двор между корпусами, комнаты за стеклом, расположение отдельных камней, детали раскопа и движение транспорта реконструированы приблизительно.',
-  movie: 'Минута пешком: берег на закате и выход из-под корпуса днём и вечером.',
+  ref: 'Здание института построено по размерам с фотографий, цвет стен и земли сверен с ними на закате. Вид здания в сумерках и ночью, двор между корпусами, комнаты за стеклом, расположение отдельных камней, детали раскопа и движение транспорта реконструированы приблизительно.',
+  movie: 'Минута пешком: берег в грозу, выход из-под корпуса в сумерках и двор ночью.',
   offline: 'Для класса и работы без интернета',
   kit: 'Распакуйте архив целиком. Start Reef.cmd открывает велодорожку, Start Coast.cmd — тропу на холме, Start.cmd — учебную лабораторию. В комплект входят 22 практикума, руководства и рабочие листы на трёх языках, фильм и 31 сравнение с предыдущей версией.',
   download: 'Скачать для Windows x64', guide: 'Руководство преподавателя · PDF', source: 'Исходники на GitHub', files: 'Файлы выпуска и контрольные суммы'
@@ -34,7 +34,7 @@ export const shikmona = {
   open: 'Open the lesson catalogue', sea: 'Explore the reef in 3D', language: 'All 22 labs are available in English, Hebrew and Russian. Select a language in the top bar, including when working offline on Windows. The interactive 3D scene requires a browser with WebGL 2.',
   shore: 'Walk along the shore', surf: 'At the edge of the surf', south: 'South façade at sunset', cycle: 'Cycle to Bat Galim', crab: 'Marbled rock crab', shoal: 'Reef fish', station: 'Weather station', yacht: 'Yacht at sunset', credits: 'Sources and credits',
   park: 'Walk on Tel Shikmona', evening: 'Field observations at sunset', train: 'Coastal train', birds: 'Sanderlings at the waterline',
-  hero: 'The oceanographic institute at sunset. Open the scene and walk along the shore to the building.',
+  hero: 'The oceanographic institute at dusk. Open the scene and walk around the building.',
   course: '22 practical lessons',
   study: 'Compare readings and worked examples in four introductory lessons. Each of the 18 geometry labs opens in exploration mode. Demonstrate the model, then switch to the guided lesson. The journal keeps progress separate from exploration. The World switch turns on the workshop environment.',
   groups: [
@@ -51,8 +51,8 @@ export const shikmona = {
   links: ['Position course','Circularity and runout'], dialAlt: 'Virtual dial indicator at the shaft',
   coast: 'The workshop and the Shikmona coast',
   walk: 'Choose from 8 walking starts and 32 observation points. You can switch places and lighting while the 3D scene loads. Look around to stop tracking or press ↺ to follow again. Use WASD to walk, Shift to run and Space to jump. On a phone, use the joystick and jump button.',
-  ref: 'The institute building is modelled from dimensions measured in photographs, and the colour of its walls and ground is checked against them at sunset. The court between the wings, the rooms behind the glass, individual stones, the excavation layout and traffic movements are approximate reconstructions.',
-  movie: 'A minute on foot: the shore at sunset and the way out from under the building by day and in the evening.',
+  ref: 'The institute building is modelled from dimensions measured in photographs, and the colour of its walls and ground is checked against them at sunset. The look of the building at dusk and at night, the court between the wings, the rooms behind the glass, individual stones, the excavation layout and traffic movements are approximate reconstructions.',
+  movie: 'A minute on foot: the shore in a storm, the way out from under the building at dusk and the yard at night.',
   offline: 'Teaching and offline use',
   kit: 'Extract the entire archive. Run Start Reef.cmd for the cycle path, Start Coast.cmd for the hill walk or Start.cmd for the laboratory. The kit includes 22 labs, teacher guides and worksheets in three languages, a film and 31 views to compare with the previous version.',
   download:'Download for Windows x64', guide:'Teacher guide · PDF', source:'Source on GitHub', files:'Release files and checksums'
