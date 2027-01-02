@@ -22,8 +22,8 @@ export const shikmona = {
   links: ['Позиционный допуск','Круглость и биение'], dialAlt: 'Индикатор виртуального стенда у вала',
   coast: 'Мастерская и берег Шикмоны',
   walk: 'Выберите одно из 8 мест прогулки или 32 наблюдений. Пока открывается 3D, переключайте места и освещение. Поверните взгляд, чтобы остановить сопровождение, или нажмите ↺, чтобы вернуться к объекту. Для ходьбы используйте WASD, для бега — Shift, для прыжка — пробел. На телефоне есть джойстик и кнопка прыжка.',
-  ref: 'Здание института построено по размерам с фотографий. Двор между корпусами, комнаты за стеклом, расположение отдельных камней, детали раскопа и движение транспорта реконструированы приблизительно.',
-  movie: 'Минута пешком: двор института, пляж днём и выход из-под корпуса на закате.',
+  ref: 'Здание института построено по размерам с фотографий, цвет стен и земли сверен с ними на закате. Двор между корпусами, комнаты за стеклом, расположение отдельных камней, детали раскопа и движение транспорта реконструированы приблизительно.',
+  movie: 'Минута пешком: берег на закате и выход из-под корпуса днём и вечером.',
   offline: 'Для класса и работы без интернета',
   kit: 'Распакуйте архив целиком. Start Reef.cmd открывает велодорожку, Start Coast.cmd — тропу на холме, Start.cmd — учебную лабораторию. В комплект входят 22 практикума, руководства и рабочие листы на трёх языках, фильм и 31 сравнение с предыдущей версией.',
   download: 'Скачать для Windows x64', guide: 'Руководство преподавателя · PDF', source: 'Исходники на GitHub', files: 'Файлы выпуска и контрольные суммы'
@@ -51,8 +51,8 @@ export const shikmona = {
   links: ['Position course','Circularity and runout'], dialAlt: 'Virtual dial indicator at the shaft',
   coast: 'The workshop and the Shikmona coast',
   walk: 'Choose from 8 walking starts and 32 observation points. You can switch places and lighting while the 3D scene loads. Look around to stop tracking or press ↺ to follow again. Use WASD to walk, Shift to run and Space to jump. On a phone, use the joystick and jump button.',
-  ref: 'The institute building is modelled from dimensions measured in photographs. The court between the wings, the rooms behind the glass, individual stones, the excavation layout and traffic movements are approximate reconstructions.',
-  movie: 'A minute on foot: the institute court, the beach by day and the way out from under the building at sunset.',
+  ref: 'The institute building is modelled from dimensions measured in photographs, and the colour of its walls and ground is checked against them at sunset. The court between the wings, the rooms behind the glass, individual stones, the excavation layout and traffic movements are approximate reconstructions.',
+  movie: 'A minute on foot: the shore at sunset and the way out from under the building by day and in the evening.',
   offline: 'Teaching and offline use',
   kit: 'Extract the entire archive. Run Start Reef.cmd for the cycle path, Start Coast.cmd for the hill walk or Start.cmd for the laboratory. The kit includes 22 labs, teacher guides and worksheets in three languages, a film and 31 views to compare with the previous version.',
   download:'Download for Windows x64', guide:'Teacher guide · PDF', source:'Source on GitHub', files:'Release files and checksums'
